@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comprar Firulais Cachupín | Lata, packs de 4, 8, 12 y Pack de Regalo</title>
+  <meta name="description" content="Comprá Firulais Cachupín, chelada con limón de pica natural y sal de mar: lata individual, packs de 4, 8 y 12 latas de 473ml, y Pack de Regalo con vaso Firulais. 🐾">
+  <link rel="canonical" href="https://perrisima.cl/comprar">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/png" href="/logo.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Firulais">
+  <meta property="og:locale" content="es_CL">
+  <meta property="og:url" content="https://perrisima.cl/comprar">
+  <meta property="og:title" content="Comprar Firulais Cachupín · Packs y Pack de Regalo">
+  <meta property="og:description" content="Lata individual, packs de 4, 8 y 12, y Pack de Regalo con vaso Firulais.">
+  <meta property="og:image" content="https://perrisima.cl/pack-12.webp">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --red: #CA1720; --cream: #F4E6E2; --teal: #007078;
+      --yellow: #FEE04A; --dark: #111111; --white: #ffffff;
+    }
+    @font-face {
+      font-family: 'BobbyJones';
+      src: url('BobbyJones.woff2') format('woff2'), url('BobbyJones.woff') format('woff');
+      font-weight: normal; font-style: normal; font-display: swap;
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Barlow Condensed', sans-serif; background: var(--yellow); color: var(--dark); overflow-x: hidden; }
+    .display { font-family: 'BobbyJones', 'Bebas Neue', sans-serif; }
+
+    /* NAV (igual al home) */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: var(--red); display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px; height: 90px; border-bottom: 3px solid var(--dark);
+    }
+    .nav-logo img { height: 80px; width: auto; display: block; }
+    .nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-weight: 700; font-size: 13px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--cream); text-decoration: none; transition: color .2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--yellow); }
+    .nav-cta {
+      background: var(--yellow) !important; color: var(--dark) !important;
+      padding: 9px 22px; border: 2px solid var(--dark); border-radius: 50px;
+    }
+    .nav-cta:hover { background: var(--dark) !important; color: var(--yellow) !important; }
+
+    /* CABECERA */
+    .shop-head {
+      padding: 140px 24px 30px; text-align: center; position: relative;
+    }
+    main::before {
+      content: ''; position: fixed; inset: 0; z-index: -1;
+      background-image: radial-gradient(circle, rgba(202,23,32,.1) 1.5px, transparent 1.5px);
+      background-size: 28px 28px; pointer-events: none;
+    }
+    .shop-tag { font-weight: 800; font-size: 13px; letter-spacing: 4px; text-transform: uppercase; color: var(--teal); }
+    .shop-h1 { font-size: clamp(46px, 9vw, 96px); line-height: .95; color: var(--red); margin: 8px 0 12px; letter-spacing: 1px; }
+    .shop-sub { font-size: 19px; max-width: 620px; margin: 0 auto; }
+
+    /* LISTA DE PRODUCTOS: uno debajo del otro */
+    .shop-list {
+      max-width: 1000px; margin: 0 auto; padding: 20px 24px 100px;
+      display: flex; flex-direction: column; gap: 34px;
+    }
+    .prod {
+      display: grid; grid-template-columns: 46% 1fr; align-items: center; gap: 10px;
+      background: var(--cream); border: 3px solid var(--dark); border-radius: 26px;
+      box-shadow: 8px 8px 0 var(--dark); overflow: hidden; position: relative;
+    }
+    .prod.gift { background: #fff3c4; }
+    .prod-img {
+      background: var(--yellow); height: 100%; min-height: 300px;
+      display: flex; align-items: center; justify-content: center; padding: 18px;
+      border-right: 3px solid var(--dark);
+      background-image: radial-gradient(circle, rgba(0,112,120,.12) 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+    }
+    .prod-img img { width: 100%; height: auto; display: block; max-height: 380px; object-fit: contain; }
+    .prod-body { padding: 26px 30px 30px; }
+    .prod-kicker { font-weight: 800; font-size: 12px; letter-spacing: 4px; text-transform: uppercase; color: var(--teal); }
+    .prod-name { font-size: clamp(34px, 4.6vw, 50px); line-height: 1; color: var(--dark); margin: 6px 0 10px; letter-spacing: 1px; }
+    .prod-desc { font-size: 17px; line-height: 1.45; margin-bottom: 14px; }
+    .prod-info { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .prod-info li {
+      font-weight: 700; font-size: 13px; letter-spacing: 1px; text-transform: uppercase;
+      border: 2px solid var(--dark); border-radius: 999px; padding: 4px 12px; background: var(--white);
+    }
+    .prod-per { font-size: 15px; font-weight: 700; color: var(--teal); margin-bottom: 14px; min-height: 18px; }
+    .prod-ribbon {
+      position: absolute; top: 18px; right: 18px; z-index: 2;
+      font-family: 'BobbyJones', 'Bebas Neue', sans-serif; font-size: 16px; letter-spacing: 2px;
+      background: var(--red); color: var(--yellow); border: 3px solid var(--dark);
+      border-radius: 999px; padding: 6px 16px; box-shadow: 3px 3px 0 var(--dark);
+      transform: rotate(4deg);
+    }
+    .prod-ribbon.teal { background: var(--teal); color: var(--white); }
+
+    .prod-buy { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .qty { display: flex; align-items: center; border: 3px solid var(--dark); border-radius: 999px; background: var(--white); }
+    .qty button { width: 40px; height: 46px; border: none; background: none; font-size: 22px; cursor: pointer; color: var(--dark); }
+    .qty input {
+      width: 40px; text-align: center; border: none; background: none; font-size: 18px; font-weight: 800;
+      font-family: inherit; -moz-appearance: textfield;
+    }
+    .qty input::-webkit-outer-spin-button, .qty input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    /* Botón de precio */
+    .btn-price {
+      flex: 1; min-width: 220px; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      font-family: 'BobbyJones', 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 2px;
+      padding: 10px 10px 10px 24px; border: 3px solid var(--dark); border-radius: 999px;
+      background: var(--red); color: var(--white); cursor: pointer; text-decoration: none;
+      box-shadow: 4px 4px 0 var(--dark); transition: transform .12s, box-shadow .12s;
+    }
+    .btn-price:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--dark); }
+    .btn-price .pr {
+      background: var(--yellow); color: var(--dark); border: 2px solid var(--dark);
+      border-radius: 999px; padding: 6px 16px; font-size: 20px; white-space: nowrap;
+    }
+    .btn-price[disabled] { background: #8b8b8b; cursor: not-allowed; box-shadow: 4px 4px 0 var(--dark); transform: none; }
+    .btn-price.alt { background: var(--teal); }
+
+    /* CARRITO */
+    .cart-fab {
+      position: fixed; right: 22px; bottom: 22px; z-index: 1200; width: 60px; height: 60px; border-radius: 50%;
+      background: var(--red); color: #fff; border: 3px solid var(--dark); font-size: 24px; cursor: pointer;
+      box-shadow: 4px 4px 0 var(--dark);
+    }
+    .cart-count {
+      position: absolute; top: -6px; right: -6px; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 999px;
+      background: var(--yellow); color: var(--dark); font-size: 12px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; border: 2px solid var(--dark);
+    }
+    .cart-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.5); opacity: 0; visibility: hidden; transition: opacity .25s; z-index: 1300; }
+    .cart-overlay.open { opacity: 1; visibility: visible; }
+    .cart-drawer {
+      position: fixed; top: 0; right: 0; height: 100%; width: 380px; max-width: 90vw; background: var(--cream);
+      z-index: 1400; transform: translateX(100%); transition: transform .28s ease;
+      display: flex; flex-direction: column; box-shadow: -8px 0 30px rgba(0,0,0,.25);
+    }
+    .cart-drawer.open { transform: translateX(0); }
+    .cart-head { display: flex; align-items: center; justify-content: space-between; padding: 22px 24px; border-bottom: 3px solid var(--dark); }
+    .cart-head h3 { font-family: 'BobbyJones', 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 2px; }
+    .cart-close { background: none; border: none; font-size: 22px; cursor: pointer; }
+    .cart-empty { padding: 40px 24px; text-align: center; opacity: .6; }
+    .cart-items { flex: 1; overflow-y: auto; padding: 12px 18px; }
+    .cart-row { display: flex; align-items: center; gap: 12px; padding: 14px 6px; border-bottom: 1px solid rgba(0,0,0,.12); }
+    .cart-row-info { flex: 1; }
+    .cart-row-name { font-weight: 700; font-size: 14px; }
+    .cart-row-price { opacity: .7; font-size: 13px; margin-top: 2px; }
+    .cart-row-qty { display: flex; align-items: center; gap: 8px; }
+    .cart-row-qty button { width: 28px; height: 28px; border: 2px solid var(--dark); background: none; border-radius: 50%; cursor: pointer; font-size: 15px; line-height: 1; }
+    .cart-row-qty span { min-width: 18px; text-align: center; font-weight: 700; }
+    .cart-row-del { background: none; border: none; cursor: pointer; color: var(--red); font-size: 15px; }
+    .cart-foot { padding: 18px 24px 24px; border-top: 3px solid var(--dark); }
+    .cart-total-row {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: 'BobbyJones', 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 1px; margin-bottom: 14px;
+    }
+    .cart-old { text-decoration: line-through; opacity: .5; font-size: 16px; margin-right: 6px; }
+    .cart-new { color: var(--red); }
+    .cart-off { font-size: 13px; background: var(--yellow); border: 2px solid var(--dark); border-radius: 999px; padding: 1px 8px; margin-left: 6px; }
+    .cart-checkout {
+      width: 100%; cursor: pointer; font-family: 'BobbyJones', 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 2px;
+      padding: 14px; border: 3px solid var(--dark); border-radius: 50px; background: var(--red); color: #fff; box-shadow: 4px 4px 0 var(--dark);
+    }
+
+    footer { background: var(--dark); color: var(--cream); text-align: center; padding: 36px 24px; font-size: 14px; }
+    footer a { color: var(--yellow); text-decoration: none; margin: 0 8px; }
+
+    @media (max-width: 760px) {
+      nav { padding: 0 18px; height: 76px; }
+      .nav-logo img { height: 64px; }
+      .nav-links { gap: 16px; }
+      .nav-links li.hide-m { display: none; }
+      .shop-head { padding-top: 116px; }
+      .prod { grid-template-columns: 1fr; }
+      .prod-img { border-right: none; border-bottom: 3px solid var(--dark); min-height: 0; }
+      .prod-img img { max-height: 300px; }
+      .prod-body { padding: 22px 20px 24px; }
+      .prod-buy .qty { margin: 0 auto; }
+      .btn-price { min-width: 0; flex: 1 1 100%; font-size: 16px; padding-left: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo"><img src="FIRULAIS.png" alt="Firulais"></a>
+  <ul class="nav-links">
+    <li class="hide-m"><a href="/#sabores">Sabor</a></li>
+    <li><a href="/nosotros">Nosotros</a></li>
+    <li class="hide-m"><a href="/comprar" class="active">Comprar</a></li>
+    <li><a href="javascript:void(0)" class="nav-cta" onclick="abrirCarrito()">Carrito</a></li>
+  </ul>
+</nav>
+
+<main>
+  <header class="shop-head">
+    <p class="shop-tag">Tienda Firulais</p>
+    <h1 class="shop-h1 display">ELIGE TU PACK</h1>
+    <p class="shop-sub">Cachupín: chelada con limón de pica natural y sal de mar. Lata 473 ml · 4.5% ABV. Lista para tomar. 🐾</p>
+  </header>
+
+  <section class="shop-list" id="shop-list">
+
+    <!-- 1 LATA -->
+    <article class="prod" data-n="1">
+      <div class="prod-img"><img src="pack-1.webp" alt="Firulais Cachupín lata individual 473ml" loading="eager"></div>
+      <div class="prod-body">
+        <p class="prod-kicker">Para probar</p>
+        <h2 class="prod-name display">1 LATA</h2>
+        <p class="prod-desc">Una Cachupín bien helada para conocer al kiltro. Cerveza, limón de pica y sal de mar: abrir y listo.</p>
+        <ul class="prod-info"><li>1 lata</li><li>473 ml</li><li>4.5% ABV</li><li>Chelada</li></ul>
+        <p class="prod-per"></p>
+        <div class="prod-buy"></div>
+      </div>
+    </article>
+
+    <!-- PACK 4 -->
+    <article class="prod" data-n="4">
+      <div class="prod-img"><img src="pack-4.webp" alt="Pack de 4 latas Firulais Cachupín" loading="lazy"></div>
+      <div class="prod-body">
+        <p class="prod-kicker">Para la junta chica</p>
+        <h2 class="prod-name display">PACK DE 4</h2>
+        <p class="prod-desc">Cuatro latas para la terraza, el after office o esa previa que se alarga más de la cuenta.</p>
+        <ul class="prod-info"><li>4 latas</li><li>473 ml c/u</li><li>1,9 L en total</li><li>4.5% ABV</li></ul>
+        <p class="prod-per"></p>
+        <div class="prod-buy"></div>
+      </div>
+    </article>
+
+    <!-- PACK 8 -->
+    <article class="prod" data-n="8">
+      <span class="prod-ribbon teal">MÁS PEDIDO</span>
+      <div class="prod-img"><img src="pack-8.webp" alt="Pack de 8 latas Firulais Cachupín" loading="lazy"></div>
+      <div class="prod-body">
+        <p class="prod-kicker">Para la manada</p>
+        <h2 class="prod-name display">PACK DE 8</h2>
+        <p class="prod-desc">Ocho latas para compartir con los amigos de siempre. Alcanza para la ronda y para la otra ronda.</p>
+        <ul class="prod-info"><li>8 latas</li><li>473 ml c/u</li><li>3,8 L en total</li><li>4.5% ABV</li></ul>
+        <p class="prod-per"></p>
+        <div class="prod-buy"></div>
+      </div>
+    </article>
+
+    <!-- PACK 12 -->
+    <article class="prod" data-n="12">
+      <span class="prod-ribbon">MEJOR PRECIO X LATA</span>
+      <div class="prod-img"><img src="pack-12.webp" alt="Pack de 12 latas Firulais Cachupín" loading="lazy"></div>
+      <div class="prod-body">
+        <p class="prod-kicker">Para el carrete</p>
+        <h2 class="prod-name display">PACK DE 12</h2>
+        <p class="prod-desc">Doce latas para el asado, la playa o el cumpleaños. El refri lleno y la manada feliz.</p>
+        <ul class="prod-info"><li>12 latas</li><li>473 ml c/u</li><li>5,7 L en total</li><li>4.5% ABV</li></ul>
+        <p class="prod-per"></p>
+        <div class="prod-buy"></div>
+      </div>
+    </article>
+
+    <!-- PACK REGALO -->
+    <article class="prod gift" data-n="regalo">
+      <span class="prod-ribbon">🎁 PRECIO IDEAL</span>
+      <div class="prod-img"><img src="pack-regalo.webp" alt="Pack de Regalo Firulais: 4 latas, vaso Firulais y empaque" loading="lazy"></div>
+      <div class="prod-body">
+        <p class="prod-kicker">Para regalar</p>
+        <h2 class="prod-name display">PACK DE REGALO</h2>
+        <p class="prod-desc">4 latas de Cachupín + vaso Firulais + empaque de regalo. El detalle perfecto para cumpleaños, amigo secreto o para quedar bien con el suegro.</p>
+        <ul class="prod-info"><li>4 latas 473 ml</li><li>Vaso Firulais</li><li>Empaque de regalo</li></ul>
+        <p class="prod-per"></p>
+        <div class="prod-buy"></div>
+      </div>
+    </article>
+
+  </section>
+</main>
+
+<footer>
+  <p>Firulais Craft Mix · Free of Lice 🐾</p>
+  <p style="margin-top:10px">
+    <a href="/">Inicio</a> · <a href="/nosotros">Nosotros</a> ·
+    <a href="/despachos">Despachos</a> · <a href="politicas.html#envio">Política de Envío</a> · <a href="politicas.html#privacidad">Privacidad</a>
+  </p>
+  <p style="margin-top:10px;opacity:.6">Venta solo a mayores de 18 años. Disfruta con moderación.</p>
+</footer>
+
+<!-- CARRITO -->
+<button class="cart-fab" onclick="abrirCarrito()" aria-label="Ver carrito">
+  🛒<span id="cart-count" class="cart-count" style="display:none">0</span>
+</button>
+<div id="cart-overlay" class="cart-overlay" onclick="cerrarCarrito()"></div>
+<aside id="cart-drawer" class="cart-drawer" aria-label="Carrito">
+  <div class="cart-head">
+    <h3>Tu carrito</h3>
+    <button type="button" class="cart-close" onclick="cerrarCarrito()" aria-label="Cerrar">✕</button>
+  </div>
+  <div id="cart-empty" class="cart-empty">Tu carrito está vacío 🐾</div>
+  <div id="cart-items" class="cart-items"></div>
+  <div class="cart-foot">
+    <div class="cart-total-row"><span>Total</span><span id="cart-total">$0</span></div>
+    <button type="button" id="cart-checkout" class="cart-checkout" style="display:none" onclick="finalizarCompra()">Pagar</button>
+  </div>
+</aside>
+
+<script>
+  /* ════════════════════════════════════════════════════════════
+     TIENDA: los precios y variantes vienen de Shopify (/api/cachupin).
+     - 1 lata / 4 / 8 / 12: variantes del producto Cachupín (se reconocen por el número del título).
+     - Pack de Regalo: producto aparte en Shopify (título con "Regalo"). Precio de referencia $12.470.
+     El carrito se guarda en localStorage ('firu_cart') y es el mismo que el del home.
+     ════════════════════════════════════════════════════════════ */
+  const GIFT_PRICE = 12470;
+  const INSTAGRAM = 'https://instagram.com/firulais_cl';
+  let TIENDA = null;
+  let carrito = [];
+  try { carrito = JSON.parse(localStorage.getItem('firu_cart') || '[]') || []; } catch (_) { carrito = []; }
+
+  function fmt(v) {
+    const n = Number(v);
+    if (isNaN(n)) return '';
+    try { return new Intl.NumberFormat('es-CL', { style: 'currency', currency: (TIENDA && TIENDA.currency) || 'CLP', maximumFractionDigits: 0 }).format(n); }
+    catch (e) { return '$' + n; }
+  }
+
+  /* Busca la variante cuyo título tenga ese número (ej "4 Pack", "Pack x8", "12").
+     Para 1 lata también acepta "individual", "unidad" o "1 lata". */
+  function varianteDe(n) {
+    if (!TIENDA || !TIENDA.variants) return null;
+    return TIENDA.variants.find(v => {
+      const t = String(v.title || '').toLowerCase();
+      const m = t.match(/\d+/);
+      if (m && Number(m[0]) === n) return true;
+      return n === 1 && /individual|unidad|unitari|single/.test(t);
+    }) || null;
+  }
+
+  function pintarProductos() {
+    document.querySelectorAll('.prod').forEach(card => {
+      const key = card.dataset.n;
+      const buy = card.querySelector('.prod-buy');
+      const per = card.querySelector('.prod-per');
+      let item = null, latas = 4;
+      if (key === 'regalo') {
+        const g = TIENDA && TIENDA.gift;
+        item = g ? { variantId: g.variantId, title: g.title || 'Firulais Pack de Regalo', price: g.price } : null;
+        const precio = item ? item.price : GIFT_PRICE;
+        per.textContent = '4 latas + vaso + empaque, todo por ' + fmt(precio);
+        if (!item) {
+          buy.innerHTML = `<a class="btn-price alt" href="${INSTAGRAM}" target="_blank" rel="noopener">Pedir por Instagram <span class="pr">${fmt(precio)}</span></a>`;
+          return;
+        }
+      } else {
+        latas = Number(key);
+        const v = varianteDe(latas);
+        if (v) item = { variantId: v.variantId, title: ((TIENDA.title || 'Firulais Cachupín') + ' · ' + v.title), price: v.price, available: v.available };
+        if (item) per.textContent = latas > 1 ? fmt(Math.round(Number(item.price) / latas)) + ' por lata' : 'Precio por lata';
+        else per.textContent = '';
+      }
+      if (!TIENDA) {
+        buy.innerHTML = `<button class="btn-price" disabled>Cargando… <span class="pr">—</span></button>`;
+        return;
+      }
+      if (!item || item.available === false) {
+        buy.innerHTML = `<button class="btn-price" disabled>Pronto disponible <span class="pr">🐾</span></button>`;
+        return;
+      }
+      card._item = item;
+      buy.innerHTML = `
+        <div class="qty">
+          <button type="button" aria-label="Restar" onclick="qty(this,-1)">−</button>
+          <input type="number" min="1" value="1" inputmode="numeric" aria-label="Cantidad">
+          <button type="button" aria-label="Sumar" onclick="qty(this,1)">+</button>
+        </div>
+        <button type="button" class="btn-price" onclick="agregar(this)">Agregar <span class="pr">${fmt(item.price)}</span></button>`;
+    });
+  }
+
+  function qty(btn, d) {
+    const inp = btn.parentElement.querySelector('input');
+    inp.value = Math.max(1, (parseInt(inp.value, 10) || 1) + d);
+  }
+
+  function agregar(btn) {
+    const card = btn.closest('.prod');
+    const it = card && card._item;
+    if (!it) return;
+    const q = Math.max(1, parseInt(card.querySelector('.qty input').value, 10) || 1);
+    const ex = carrito.find(i => String(i.variantId) === String(it.variantId));
+    if (ex) ex.qty += q;
+    else carrito.push({ variantId: it.variantId, title: it.title, price: it.price, qty: q });
+    guardar(); renderCarrito(); abrirCarrito();
+  }
+
+  function guardar() { try { localStorage.setItem('firu_cart', JSON.stringify(carrito)); } catch (_) {} }
+  function quitarItem(id) { carrito = carrito.filter(i => String(i.variantId) !== String(id)); guardar(); renderCarrito(); }
+  function itemQty(id, d) {
+    const it = carrito.find(i => String(i.variantId) === String(id));
+    if (!it) return;
+    it.qty = Math.max(1, it.qty + d); guardar(); renderCarrito();
+  }
+
+  function renderCarrito() {
+    const cont = document.getElementById('cart-items');
+    const vacio = document.getElementById('cart-empty');
+    const btn = document.getElementById('cart-checkout');
+    const count = document.getElementById('cart-count');
+    const totalEl = document.getElementById('cart-total');
+    if (!carrito.length) {
+      cont.innerHTML = ''; vacio.style.display = 'block'; btn.style.display = 'none';
+    } else {
+      vacio.style.display = 'none'; btn.style.display = 'block';
+      cont.innerHTML = carrito.map(i => `
+        <div class="cart-row">
+          <div class="cart-row-info">
+            <p class="cart-row-name">${i.title}</p>
+            <p class="cart-row-price">${fmt(i.price)}</p>
+          </div>
+          <div class="cart-row-qty">
+            <button type="button" onclick="itemQty('${i.variantId}', -1)">−</button>
+            <span>${i.qty}</span>
+            <button type="button" onclick="itemQty('${i.variantId}', 1)">+</button>
+          </div>
+          <button type="button" class="cart-row-del" onclick="quitarItem('${i.variantId}')" aria-label="Quitar">✕</button>
+        </div>`).join('');
+    }
+    const sub = carrito.reduce((s, i) => s + (Number(i.price) || 0) * i.qty, 0);
+    let pct = 0;
+    try { pct = parseInt(localStorage.getItem('firu_pct'), 10) || 0; } catch (_) {}
+    if (pct > 0 && sub > 0) {
+      totalEl.innerHTML = '<span class="cart-old">' + fmt(sub) + '</span> <span class="cart-new">' + fmt(Math.round(sub * (1 - pct / 100))) + '</span> <span class="cart-off">-' + pct + '%</span>';
+    } else totalEl.textContent = fmt(sub);
+    const n = carrito.reduce((s, i) => s + i.qty, 0);
+    count.textContent = n; count.style.display = n > 0 ? 'flex' : 'none';
+  }
+
+  function abrirCarrito() {
+    document.getElementById('cart-drawer').classList.add('open');
+    document.getElementById('cart-overlay').classList.add('open');
+  }
+  function cerrarCarrito() {
+    document.getElementById('cart-drawer').classList.remove('open');
+    document.getElementById('cart-overlay').classList.remove('open');
+  }
+
+  /* Checkout: permalink de carrito de Shopify (aplica el cupón del juego si existe) */
+  function finalizarCompra() {
+    if (!carrito.length || !TIENDA || !TIENDA.storeDomain) return;
+    const line = carrito.map(i => `${i.variantId}:${i.qty}`).join(',');
+    let code = null;
+    try { code = localStorage.getItem('firu_code'); } catch (_) {}
+    window.location.href = code
+      ? `https://${TIENDA.storeDomain}/discount/${encodeURIComponent(code)}?redirect=${encodeURIComponent('/cart/' + line)}`
+      : `https://${TIENDA.storeDomain}/cart/${line}`;
+  }
+
+  renderCarrito();
+  pintarProductos();
+  fetch('/api/cachupin')
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(d => { TIENDA = d; pintarProductos(); renderCarrito(); })
+    .catch(() => {
+      TIENDA = { variants: [] };
+      pintarProductos();
+      document.querySelectorAll('.prod:not(.gift) .prod-buy').forEach(b => {
+        b.innerHTML = '<button class="btn-price" disabled>No se pudo conectar con la tienda <span class="pr">🐾</span></button>';
+      });
+    });
+</script>
+</body>
+</html>

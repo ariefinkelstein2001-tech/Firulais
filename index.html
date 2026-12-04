@@ -1169,7 +1169,7 @@
   </a>
   <ul class="nav-links">
     <li><a href="#sabores">Sabor</a></li>
-    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="/nosotros">Nosotros</a></li>
     <li><a href="#ambiente">Ambiente</a></li>
     <li><a href="javascript:void(0)" class="nav-cta" onclick="abrirCarrito()">Carrito</a></li>
   </ul>
@@ -1188,7 +1188,7 @@
 
   <!-- Botones centrados -->
   <div class="hero-btns">
-    <a href="javascript:void(0)" class="btn btn-red" onclick="agregarCarrito()">Comprar Ahora</a>
+    <a href="/comprar" class="btn btn-red">Comprar Ahora</a>
     <a href="#sabores" class="btn btn-ghost">Ver Sabor</a>
     <button class="btn btn-ghost" id="btnJugar" onclick="jugarScroll()" style="border-color:var(--teal);color:var(--teal);cursor:pointer;background:none;font-family:'BobbyJones','Bebas Neue',sans-serif;">Juega y gana hasta 20%</button>
   </div>
@@ -1409,7 +1409,7 @@
   <span class="cta-paw">🐾</span>
   <h2 class="cta-h2">¿LISTO PARA<br>EL PRIMER SORBO?</h2>
   <p class="cta-sub">Pide tu pack ahora</p>
-  <a href="javascript:void(0)" class="btn-cta" onclick="agregarCarrito()">COMPRAR AHORA</a>
+  <a href="/comprar" class="btn-cta">COMPRAR AHORA</a>
 </section>
 
 <!-- ══════════ FOOTER ══════════ -->
@@ -1420,6 +1420,8 @@
   <div class="footer-right">
     <p class="footer-tagline">Callejero por naturaleza. Auténtico por convicción.</p>
     <div class="footer-links">
+      <a href="/despachos">Despachos</a>
+      <span class="footer-sep">·</span>
       <a href="politicas.html#envio">Política de Envío</a>
       <span class="footer-sep">·</span>
       <a href="politicas.html#privacidad">Privacidad</a>
@@ -1487,6 +1489,10 @@
   let CACHUPIN = null;     // { title, currency, storeDomain, variants: [{variantId,title,price}] }
   let packSel = null;      // variante (pack) elegida
   let carrito = [];        // [{ variantId, title, price, qty }]
+  /* El carrito se comparte con /comprar vía localStorage */
+  try { carrito = JSON.parse(localStorage.getItem('firu_cart') || '[]') || []; } catch (_) { carrito = []; }
+  function guardarCarrito() { try { localStorage.setItem('firu_cart', JSON.stringify(carrito)); } catch (_) {} }
+  document.addEventListener('DOMContentLoaded', () => renderCarrito());
 
   /* Trae el producto real (con sus packs 6/12/24) desde el servidor */
   fetch('/api/cachupin')
@@ -1560,12 +1566,14 @@
     const item = carrito.find(i => i.variantId === packSel.variantId);
     if (item) item.qty += qty;
     else carrito.push({ variantId: packSel.variantId, title: nombre, price: packSel.price, qty: qty });
+    guardarCarrito();
     renderCarrito();
     abrirCarrito();
   }
 
   function quitarItem(variantId) {
     carrito = carrito.filter(i => i.variantId !== variantId);
+    guardarCarrito();
     renderCarrito();
   }
 
@@ -1573,6 +1581,7 @@
     const item = carrito.find(i => i.variantId === variantId);
     if (!item) return;
     item.qty = Math.max(1, item.qty + delta);
+    guardarCarrito();
     renderCarrito();
   }
 

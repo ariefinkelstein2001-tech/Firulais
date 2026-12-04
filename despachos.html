@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Despachos | Firulais Craft Mix · Envíos en Gran Santiago</title>
+  <meta name="description" content="Despachamos Firulais con Flapp (express, en horas) y PKT1 (courier, 1 a 3 días hábiles) a todo Gran Santiago. Revisa comunas y tiempos de despacho. 🐾">
+  <link rel="canonical" href="https://perrisima.cl/despachos">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/png" href="/logo.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Firulais">
+  <meta property="og:url" content="https://perrisima.cl/despachos">
+  <meta property="og:title" content="Despachos · Firulais Craft Mix">
+  <meta property="og:description" content="Flapp express y courier PKT1 a todo Gran Santiago.">
+  <meta property="og:image" content="https://perrisima.cl/hero.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #CA1720; --cream: #F4E6E2; --teal: #007078;
+      --yellow: #FEE04A; --dark: #111111; --white: #ffffff;
+    }
+    @font-face {
+      font-family: 'BobbyJones';
+      src: url('BobbyJones.woff2') format('woff2'), url('BobbyJones.woff') format('woff');
+      font-weight: normal; font-style: normal; font-display: swap;
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Barlow Condensed', sans-serif; background: var(--yellow); color: var(--dark); overflow-x: hidden; }
+    .display { font-family: 'BobbyJones', 'Bebas Neue', sans-serif; }
+
+    /* NAV (igual al home) */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: var(--red); display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px; height: 90px; border-bottom: 3px solid var(--dark);
+    }
+    .nav-logo img { height: 80px; width: auto; display: block; }
+    .nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-weight: 700; font-size: 13px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--cream); text-decoration: none; transition: color .2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--yellow); }
+    .nav-cta {
+      background: var(--yellow) !important; color: var(--dark) !important;
+      padding: 9px 22px; border: 2px solid var(--dark); border-radius: 50px;
+    }
+    .nav-cta:hover { background: var(--dark) !important; color: var(--yellow) !important; }
+    body { background: var(--yellow); }
+    main { max-width: 900px; margin: 0 auto; padding: 140px 24px 90px; }
+    .tag { font-weight: 800; font-size: 13px; letter-spacing: 4px; text-transform: uppercase; color: var(--teal); text-align: center; }
+    h1 { font-family: 'BobbyJones', 'Bebas Neue', sans-serif; font-size: clamp(48px, 9vw, 96px); line-height: .95; color: var(--red); text-align: center; margin: 8px 0 40px; letter-spacing: 1px; }
+    .box { background: var(--cream); border: 3px solid var(--dark); border-radius: 24px; box-shadow: 8px 8px 0 var(--dark); padding: 30px 32px; margin-bottom: 30px; }
+    .box h2 { font-family: 'BobbyJones', 'Bebas Neue', sans-serif; font-size: clamp(28px, 4vw, 38px); letter-spacing: 1px; color: var(--dark); margin-bottom: 14px; }
+    .box p { font-size: 18px; line-height: 1.6; }
+    .box p + p { margin-top: 10px; }
+    .couriers { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .courier { border: 3px solid var(--dark); border-radius: 18px; padding: 18px 20px; background: var(--white); }
+    .courier.flapp { background: var(--red); color: var(--white); }
+    .courier.pkt { background: var(--teal); color: var(--white); }
+    .courier strong { display: block; font-family: 'BobbyJones', 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: 1px; color: var(--yellow); }
+    .courier span { font-size: 16px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+    .comunas { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .comunas li { font-weight: 700; font-size: 15px; border: 2px solid var(--dark); border-radius: 999px; padding: 4px 12px; background: var(--white); }
+    .cta { text-align: center; margin-top: 40px; }
+    .btn-cta { display: inline-block; font-family: 'BobbyJones', 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 3px;
+      padding: 16px 40px; border: 3px solid var(--dark); border-radius: 50px; background: var(--red); color: #fff;
+      text-decoration: none; box-shadow: 5px 5px 0 var(--dark); }
+    footer { background: var(--dark); color: var(--cream); text-align: center; padding: 36px 24px; font-size: 14px; }
+    footer a { color: var(--yellow); text-decoration: none; margin: 0 8px; }
+    @media (max-width: 760px) {
+      nav { padding: 0 18px; height: 76px; }
+      .nav-logo img { height: 64px; }
+      .nav-links { gap: 16px; }
+      .nav-links li.hide-m { display: none; }
+      main { padding-top: 116px; }
+      .box { padding: 24px 20px; }
+      .couriers { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo"><img src="FIRULAIS.png" alt="Firulais"></a>
+  <ul class="nav-links">
+    <li class="hide-m"><a href="/#sabores">Sabor</a></li>
+    <li><a href="/nosotros">Nosotros</a></li>
+    <li class="hide-m"><a href="/#ambiente">Ambiente</a></li>
+    <li><a href="/comprar" class="nav-cta">Comprar</a></li>
+  </ul>
+</nav>
+
+<main>
+  <p class="tag">Envíos Firulais</p>
+  <h1>DESPACHOS</h1>
+
+  <section class="box">
+    <h2>¿Con quiénes despachamos?</h2>
+    <div class="couriers">
+      <div class="courier flapp"><strong>Flapp</strong><span>Despacho express</span></div>
+      <div class="courier pkt"><strong>PKT1</strong><span>Courier</span></div>
+    </div>
+  </section>
+
+  <section class="box">
+    <h2>Tiempos de despacho</h2>
+    <p>Los tiempos varían según la modalidad elegida en el checkout.</p>
+    <p>Si eliges <strong>despacho express (Flapp)</strong> estarás recibiendo en las próximas horas.</p>
+    <p>Si es enviado por <strong>courier PKT1</strong> será despachado al día siguiente hábil y puede demorar entre 1 y 3 días hábiles.</p>
+  </section>
+
+  <section class="box">
+    <h2>¿A qué comunas despachamos?</h2>
+    <p>Llegamos a todo <strong>Gran Santiago</strong>:</p>
+    <ul class="comunas">
+        <li>Cerrillos</li>
+        <li>Cerro Navia</li>
+        <li>Colina</li>
+        <li>Conchalí</li>
+        <li>El Bosque</li>
+        <li>Estación Central</li>
+        <li>Huechuraba</li>
+        <li>Independencia</li>
+        <li>La Cisterna</li>
+        <li>La Florida</li>
+        <li>La Granja</li>
+        <li>La Pintana</li>
+        <li>La Reina</li>
+        <li>Las Condes</li>
+        <li>Lo Barnechea</li>
+        <li>Lo Espejo</li>
+        <li>Lo Prado</li>
+        <li>Macul</li>
+        <li>Maipú</li>
+        <li>Ñuñoa</li>
+        <li>Pedro Aguirre Cerda</li>
+        <li>Padre Hurtado</li>
+        <li>Peñalolén</li>
+        <li>Providencia</li>
+        <li>Pudahuel</li>
+        <li>Puente Alto</li>
+        <li>Quilicura</li>
+        <li>Quinta Normal</li>
+        <li>Recoleta</li>
+        <li>Renca</li>
+        <li>San Bernardo</li>
+        <li>San Joaquín</li>
+        <li>San Miguel</li>
+        <li>San Ramón</li>
+        <li>Santiago</li>
+        <li>Vitacura</li>
+    </ul>
+  </section>
+
+  <div class="cta"><a href="/comprar" class="btn-cta">COMPRAR AHORA</a></div>
+</main>
+
+<footer>
+  <p>Firulais Craft Mix · Free of Lice 🐾</p>
+  <p style="margin-top:10px">
+    <a href="/">Inicio</a> · <a href="/comprar">Comprar</a> · <a href="/nosotros">Nosotros</a> ·
+    <a href="/despachos">Despachos</a> · <a href="politicas.html#privacidad">Privacidad</a>
+  </p>
+</footer>
+
+</body>
+</html>

@@ -619,6 +619,7 @@ function enviarHtmlConPixel(res, file) {
 app.get(['/', '/index.html'], (req, res) => enviarHtmlConPixel(res, path.join(__dirname, 'index.html')));
 app.get('/politicas.html', (req, res) => enviarHtmlConPixel(res, path.join(__dirname, 'politicas.html')));
 app.get(['/comprar', '/comprar.html'], (req, res) => enviarHtmlConPixel(res, path.join(__dirname, 'comprar.html')));
+app.get(['/despachos', '/despachos.html'], (req, res) => enviarHtmlConPixel(res, path.join(__dirname, 'despachos.html')));
 app.get(['/nosotros', '/nosotros.html'], (req, res) => enviarHtmlConPixel(res, path.join(__dirname, 'nosotros.html')));
 
 /* Archivos estáticos de la página (imágenes, css, js, sitemap, etc.) */

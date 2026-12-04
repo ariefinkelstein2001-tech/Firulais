@@ -218,6 +218,20 @@
       animation: fadeUp .55s ease forwards .6s;
     }
 
+    /* Etiqueta exclusiva: Edición limitada */
+    .ltd {
+      display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; width: fit-content;
+      font-family: 'BobbyJones', 'Bebas Neue', sans-serif; font-size: 13px; letter-spacing: 2px; text-transform: uppercase;
+      background: var(--dark); color: var(--yellow); border: 2px solid var(--yellow);
+      border-radius: 999px; padding: 4px 12px; box-shadow: 0 0 0 2px var(--dark);
+      background-image: linear-gradient(110deg, transparent 30%, rgba(254,224,74,.35) 50%, transparent 70%);
+      background-size: 250% 100%; animation: ltdShine 2.8s linear infinite;
+    }
+    @keyframes ltdShine { from { background-position: 150% 0; } to { background-position: -100% 0; } }
+    .novedad .ltd { margin-bottom: 6px; }
+    .pslide .ltd { margin-bottom: 8px; font-size: 12px; }
+    .pslide .ltd-x { display: none; }
+    @media (max-width: 640px) { .novedad .ltd-x { display: none; } }
     /* ── BANNER NOVEDAD (Pack de Regalo) ── */
     .novedad {
       position: relative; z-index: 3; display: flex; align-items: center; gap: 22px;
@@ -1295,6 +1309,7 @@
     <span class="novedad-badge">¡Novedad!</span>
     <img class="novedad-img" src="pack-regalo.webp" alt="" width="1200" height="1000">
     <span class="novedad-txt">
+      <span class="ltd">★ Edición limitada<span class="ltd-x">&nbsp;· Stock limitado</span></span>
       <span class="novedad-name">PACK DE REGALO</span>
       <span class="novedad-info">4 latas + vaso Firulais + empaque</span>
     </span>
@@ -1436,6 +1451,7 @@
         <span class="pslide-tag">🎁 Precio ideal</span>
         <a href="/comprar" class="pslide-img"><img src="pack-regalo.webp" alt="Firulais Cachupín pack de regalo" loading="lazy" decoding="async"></a>
         <div class="pslide-body">
+          <span class="ltd">★ Edición limitada<span class="ltd-x">&nbsp;· Stock limitado</span></span>
           <p class="pslide-kicker">Para regalar</p>
           <h3 class="pslide-name">PACK DE REGALO</h3>
           <p class="pslide-info">4 latas + vaso + empaque</p>

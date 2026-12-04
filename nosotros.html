@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nosotros | Firulais Craft Mix · Libres desde el primer ladrido</title>
+  <meta name="description" content="La historia de Firulais: de "free of lice" al kiltro del barrio. Cervezas artesanales mixeadas, listas para tomar. 🐾">
+  <link rel="canonical" href="https://perrisima.cl/nosotros">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/png" href="/logo.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Firulais">
+  <meta property="og:url" content="https://perrisima.cl/nosotros">
+  <meta property="og:title" content="Nosotros · Firulais Craft Mix">
+  <meta property="og:description" content="Libres, cercanos, sin pretensiones. La historia detrás de Firulais.">
+  <meta property="og:image" content="https://perrisima.cl/hero.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #CA1720; --cream: #F4E6E2; --teal: #007078;
+      --yellow: #FEE04A; --dark: #111111; --white: #ffffff;
+    }
+    @font-face {
+      font-family: 'BobbyJones';
+      src: url('BobbyJones.woff2') format('woff2'), url('BobbyJones.woff') format('woff');
+      font-weight: normal; font-style: normal; font-display: swap;
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Barlow Condensed', sans-serif; background: var(--yellow); color: var(--dark); overflow-x: hidden; }
+    .display { font-family: 'BobbyJones', 'Bebas Neue', sans-serif; }
+
+    /* NAV (igual al home) */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: var(--red); display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px; height: 90px; border-bottom: 3px solid var(--dark);
+    }
+    .nav-logo img { height: 80px; width: auto; display: block; }
+    .nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-weight: 700; font-size: 13px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--cream); text-decoration: none; transition: color .2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--yellow); }
+    .nav-cta {
+      background: var(--yellow) !important; color: var(--dark) !important;
+      padding: 9px 22px; border: 2px solid var(--dark); border-radius: 50px;
+    }
+    .nav-cta:hover { background: var(--dark) !important; color: var(--yellow) !important; }
+    body { background: var(--dark); }
+    #nosotros { padding: 150px 60px 100px; }
+    .section-tag { font-weight: 800; font-size: 13px; letter-spacing: 4px; text-transform: uppercase; color: var(--yellow); text-align: center; }
+    .section-h2 { font-family: 'BobbyJones', 'Bebas Neue', sans-serif; font-size: clamp(42px, 7vw, 84px); line-height: .95; color: var(--cream); text-align: center; margin: 10px 0 40px; letter-spacing: 1px; }
+    .nosotros-grid { display: grid; grid-template-columns: minmax(0, 900px); justify-content: center; }
+    .nosotros-lead { font-size: 20px; line-height: 1.5; color: var(--cream); margin-bottom: 20px; }
+    .nosotros-lead strong { color: var(--yellow); }
+    .nosotros-text { font-size: 17px; line-height: 1.7; color: rgba(244,230,226,.85); margin-bottom: 18px; }
+    .nosotros-text strong { color: var(--cream); }
+    .nosotros-sub { font-family: 'BobbyJones', 'Bebas Neue', sans-serif; font-size: clamp(30px, 4vw, 44px); letter-spacing: 1px; color: var(--teal); margin: 48px 0 20px; }
+    .nosotros-tag-line { font-weight: 700; font-size: 12px; letter-spacing: 4px; text-transform: uppercase; color: var(--teal); margin-bottom: 4px; }
+    .nosotros-close { font-size: 18px; font-weight: 700; color: var(--yellow); margin-top: 8px; }
+    .nosotros-divider { border: none; border-top: 2px solid rgba(244,230,226,.15); margin: 44px 0; }
+    .cta { background: var(--yellow); text-align: center; padding: 80px 24px; border-top: 4px solid var(--dark); }
+    .cta h2 { font-family: 'BobbyJones', 'Bebas Neue', sans-serif; font-size: clamp(40px, 7vw, 72px); line-height: .95; color: var(--red); margin-bottom: 24px; }
+    .btn-cta { display: inline-block; font-family: 'BobbyJones', 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 3px;
+      padding: 16px 40px; border: 3px solid var(--dark); border-radius: 50px; background: var(--red); color: #fff;
+      text-decoration: none; box-shadow: 5px 5px 0 var(--dark); }
+    .btn-cta:hover { transform: translate(-2px,-2px); box-shadow: 7px 7px 0 var(--dark); }
+    footer { background: var(--dark); color: var(--cream); text-align: center; padding: 36px 24px; font-size: 14px; }
+    footer a { color: var(--yellow); text-decoration: none; margin: 0 8px; }
+    @media (max-width: 760px) {
+      nav { padding: 0 18px; height: 76px; }
+      .nav-logo img { height: 64px; }
+      .nav-links { gap: 16px; }
+      .nav-links li.hide-m { display: none; }
+      #nosotros { padding: 120px 24px 70px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo"><img src="FIRULAIS.png" alt="Firulais"></a>
+  <ul class="nav-links">
+    <li class="hide-m"><a href="/#sabores">Sabor</a></li>
+    <li><a href="/nosotros" class="active">Nosotros</a></li>
+    <li class="hide-m"><a href="/#ambiente">Ambiente</a></li>
+    <li><a href="/comprar" class="nav-cta">Comprar</a></li>
+  </ul>
+</nav>
+
+<main>
+<section id="nosotros">
+  <p class="section-tag">Nuestra Historia</p>
+  <h1 class="section-h2">LIBRES DESDE EL PRIMER LADRIDO</h1>
+
+  <div class="nosotros-grid">
+    <p class="nosotros-lead">
+      Firulais nace de una expresión que cruzó fronteras: <strong>"free of lice"</strong> libre de pulgas, la frase que usaban los perros callejeros para poder cruzar limpios de un lado a otro. Con el tiempo se transformó en "firulais", el nombre que le ponemos a esos quiltros mestizos que se ganan el cariño de todo el barrio sin siquiera proponérselo.
+    </p>
+
+    <p class="nosotros-text">
+      Esa es la esencia que nos representa: <strong>libres, cercanos, sin pretensiones.</strong>
+    </p>
+
+    <p class="nosotros-text">
+      No somos una marca que busca imponerse. Somos esa presencia que aparece justo cuando hay buena onda, una junta improvisada, una terraza, una playa, un after office que se alargó más de la cuenta. Ahí estamos, como el perro del barrio que nunca falta.
+    </p>
+
+    <p class="nosotros-tag-line">¿Qué tomamos?</p>
+    <p class="nosotros-text">
+      Cervezas artesanales mixeadas, listas para tomar. Sabores naturales, ingredientes de verdad, cero preparación. Se abren y se disfrutan, así de simple.
+    </p>
+
+    <p class="nosotros-close">Más que una bebida, una forma de compartir. 🐾</p>
+
+    <hr class="nosotros-divider">
+
+    <h3 class="nosotros-sub">Cómo nació</h3>
+
+    <p class="nosotros-text">
+      Firulais nació de las ganas de hacer craft mix de verdad: cervezas artesanales mezcladas con sabores naturales, pensadas para los amantes de la chela que quieren algo distinto a lo de siempre.
+    </p>
+
+    <p class="nosotros-text">
+      Queríamos entregarle a esa comunidad nuevas variantes y sabores que no existían en el mercado. Combinaciones que se sintieran frescas, auténticas y con personalidad propia, sin perder nunca el carácter de una buena cerveza artesanal de base.
+    </p>
+
+    <p class="nosotros-text">
+      En junio de 2026 lanzamos oficialmente con Cachupín, nuestra primera chela mixeada con limón natural y sal de mar. Lo hicimos documentando el proceso día a día, en primera persona, en una serie que llamamos <strong>"Día X de 50"</strong>, 50 días para llegar a las primeras 1.000 latas vendidas y a una comunidad de 10.000 personas que se sumaran a la manada.
+    </p>
+
+    <p class="nosotros-text">
+      No lanzamos con una gran producción ni un gran presupuesto. Lanzamos con ganas, con una idea clara y con la convicción de que las mejores marcas se construyen igual que las amistades: apareciendo, siendo consistentes y ganándose el cariño de la gente una junta a la vez.
+    </p>
+
+    <p class="nosotros-text">
+      Desde ahí no hemos parado, de las primeras latas a las terrazas, bares y eventos de todo Santiago, siempre con la misma regla: <strong>nada de impostura, puro Firulais.</strong>
+    </p>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>¿LISTO PARA<br>EL PRIMER SORBO?</h2>
+  <a href="/comprar" class="btn-cta">COMPRAR AHORA</a>
+</section>
+</main>
+
+<footer>
+  <p>Firulais Craft Mix · Free of Lice 🐾</p>
+  <p style="margin-top:10px">
+    <a href="/">Inicio</a> · <a href="/comprar">Comprar</a> ·
+    <a href="politicas.html#envio">Política de Envío</a> · <a href="politicas.html#privacidad">Privacidad</a>
+  </p>
+</footer>
+
+</body>
+</html>

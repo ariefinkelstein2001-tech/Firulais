@@ -24,6 +24,8 @@ const API_VERSION = '2024-07';
    En la tienda hay más de un producto "Cachupin" (ej: mayorista ZORBO), así que
    apuntamos al ID correcto. Se puede sobrescribir con SHOPIFY_PRODUCT_ID en Railway. */
 const PRODUCT_ID = process.env.SHOPIFY_PRODUCT_ID || '10230364274983';
+/* Pack de Regalo (opcional): ID del producto en Shopify. Si no está, se busca por título. */
+const GIFT_PRODUCT_ID = process.env.SHOPIFY_GIFT_PRODUCT_ID || '';
 
 /* ── Almacenamiento del ranking (archivo JSON) ──
    Para que el ranking PERSISTA entre deploys, montá un Volume en Railway
@@ -204,11 +206,19 @@ app.get('/api/cachupin', async (req, res) => {
       const shop = await shopRes.json();
       currency = (shop.shop && shop.shop.currency) || currency;
     }
+    /* Pack de Regalo (4 latas + vaso + empaque): producto aparte en Shopify.
+       Se busca por SHOPIFY_GIFT_PRODUCT_ID o por título con "regalo"/"gift". */
+    const giftProduct =
+      (GIFT_PRODUCT_ID && products.find(p => String(p.id) === String(GIFT_PRODUCT_ID))) ||
+      products.find(p => /regalo|gift/i.test((p.title || '') + ' ' + (p.handle || '')) && !esMayorista(p));
+    const gv = giftProduct && (giftProduct.variants || [])[0];
+    const gift = gv ? { variantId: gv.id, title: giftProduct.title, price: gv.price } : null;
     res.json({
       title: product.title,
       currency: currency,
       storeDomain: STORE,
-      variants: variants
+      variants: variants,
+      gift: gift
     });
   } catch (e) {
     res.status(500).json({ error: e.message });
@@ -608,6 +618,8 @@ function enviarHtmlConPixel(res, file) {
 /* Páginas HTML (con Meta Pixel inyectado) — antes de los archivos estáticos */
 app.get(['/', '/index.html'], (req, res) => enviarHtmlConPixel(res, path.join(__dirname, 'index.html')));
 app.get('/politicas.html', (req, res) => enviarHtmlConPixel(res, path.join(__dirname, 'politicas.html')));
+app.get(['/comprar', '/comprar.html'], (req, res) => enviarHtmlConPixel(res, path.join(__dirname, 'comprar.html')));
+app.get(['/nosotros', '/nosotros.html'], (req, res) => enviarHtmlConPixel(res, path.join(__dirname, 'nosotros.html')));
 
 /* Archivos estáticos de la página (imágenes, css, js, sitemap, etc.) */
 app.use(express.static(path.join(__dirname)));

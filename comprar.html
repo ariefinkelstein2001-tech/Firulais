@@ -318,7 +318,6 @@
      El carrito se guarda en localStorage ('firu_cart') y es el mismo que el del home.
      ════════════════════════════════════════════════════════════ */
   const GIFT_PRICE = 12470;
-  const INSTAGRAM = 'https://instagram.com/firulais_cl';
   let TIENDA = null;
   let carrito = [];
   try { carrito = JSON.parse(localStorage.getItem('firu_cart') || '[]') || []; } catch (_) { carrito = []; }
@@ -354,7 +353,7 @@
         const precio = item ? item.price : GIFT_PRICE;
         per.textContent = '4 latas + vaso + empaque, todo por ' + fmt(precio);
         if (!item) {
-          buy.innerHTML = `<a class="btn-price alt" href="${INSTAGRAM}" target="_blank" rel="noopener">Pedir por Instagram <span class="pr">${fmt(precio)}</span></a>`;
+          buy.innerHTML = `<button type="button" class="btn-price" onclick="regaloPronto()">Agregar <span class="pr">${fmt(precio)}</span></button>`;
           return;
         }
       } else {
@@ -381,6 +380,11 @@
         </div>
         <button type="button" class="btn-price" onclick="agregar(this)">Agregar <span class="pr">${fmt(item.price)}</span></button>`;
     });
+  }
+
+  /* Mientras el Pack de Regalo no exista en Shopify a $12.470 no se puede pagar en línea */
+  function regaloPronto() {
+    alert('¡El Pack de Regalo llega muy pronto a la tienda! 🎁\nMientras tanto puedes pedirlo por Instagram: @firulais_cl');
   }
 
   function qty(btn, d) {

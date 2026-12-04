@@ -1602,7 +1602,7 @@
       if (key === 'regalo') {
         const g = CACHUPIN.gift;
         if (g) it = { variantId: g.variantId, title: g.title || 'Firulais Pack de Regalo', price: g.price };
-        else { buy.innerHTML = `<a href="/comprar" class="pslide-btn alt">Ver en tienda <span class="pr">${formatPrecio(12470, CACHUPIN.currency)}</span></a>`; return; }
+        else { buy.innerHTML = `<button type="button" class="pslide-btn" onclick="regaloPronto()">Agregar <span class="pr">${formatPrecio(12470, CACHUPIN.currency)}</span></button>`; return; }
       } else {
         const v = varianteDe(Number(key));
         if (v && v.available !== false) it = { variantId: v.variantId, title: (CACHUPIN.title || 'Firulais Cachupín') + ' · ' + v.title, price: v.price };
@@ -1611,6 +1611,10 @@
       card._item = it;
       buy.innerHTML = `<button type="button" class="pslide-btn" onclick="agregarSlide(this)">Agregar <span class="pr">${formatPrecio(it.price, CACHUPIN.currency)}</span></button>`;
     });
+  }
+  /* Mientras el Pack de Regalo no exista en Shopify a $12.470 no se puede pagar en línea */
+  function regaloPronto() {
+    alert('¡El Pack de Regalo llega muy pronto a la tienda! 🎁\nMientras tanto puedes pedirlo por Instagram: @firulais_cl');
   }
   function agregarSlide(btn) {
     const it = btn.closest('.pslide')._item;

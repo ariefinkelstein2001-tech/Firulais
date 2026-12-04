@@ -206,11 +206,22 @@ app.get('/api/cachupin', async (req, res) => {
       const shop = await shopRes.json();
       currency = (shop.shop && shop.shop.currency) || currency;
     }
-    /* Pack de Regalo (4 latas + vaso + empaque): producto aparte en Shopify.
-       Se busca por SHOPIFY_GIFT_PRODUCT_ID o por título con "regalo"/"gift". */
-    const giftProduct =
-      (GIFT_PRODUCT_ID && products.find(p => String(p.id) === String(GIFT_PRODUCT_ID))) ||
-      products.find(p => /regalo|gift/i.test((p.title || '') + ' ' + (p.handle || '')) && !esMayorista(p));
+    /* Pack de Regalo (4 latas + vaso + empaque, $12.470): producto aparte en Shopify.
+       1) Si está SHOPIFY_GIFT_PRODUCT_ID, se usa ese producto tal cual.
+       2) Si no, se busca un producto con "regalo" (o "vaso" + "pack") en el título,
+          nunca una Gift Card, y solo se usa si su precio es $12.470. Así no se cuela
+          otro producto con precio distinto. */
+    const GIFT_PRICE = 12470;
+    const esGiftCard = p => /gift.?card|tarjeta/i.test((p.title || '') + ' ' + (p.handle || '')) || p.product_type === 'Gift Card';
+    const precioDe = p => Number(((p.variants || [])[0] || {}).price);
+    let giftProduct = GIFT_PRODUCT_ID && products.find(p => String(p.id) === String(GIFT_PRODUCT_ID));
+    if (!giftProduct) {
+      giftProduct = products.find(p => {
+        const t = (p.title || '') + ' ' + (p.handle || '');
+        const esRegalo = /regalo/i.test(t) || (/vaso/i.test(t) && /pack/i.test(t));
+        return esRegalo && !esGiftCard(p) && !esMayorista(p) && precioDe(p) === GIFT_PRICE;
+      });
+    }
     const gv = giftProduct && (giftProduct.variants || [])[0];
     const gift = gv ? { variantId: gv.id, title: giftProduct.title, price: gv.price } : null;
     res.json({

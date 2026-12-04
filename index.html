@@ -280,7 +280,7 @@
       position: absolute; inset: 0; overflow: hidden;
     }
     .dog-walk {
-      height: clamp(110px, 24vh, 220px); width: auto;
+      height: clamp(100px, 18vh, 170px); width: auto;
       position: absolute; left: -320px;
     }
     #dogGif { bottom: 16px; animation: walkGif 6s linear infinite; }
@@ -291,7 +291,7 @@
     #gameBanner { display: none !important; }
     .banner-inner, .banner-chip { display: none; }
     .hero-dog-row {
-      width: 100%; height: 58vh; min-height: 360px; max-height: 680px;
+      width: 100%; height: 24vh; min-height: 180px; max-height: 250px;
       overflow: visible; position: relative;
       margin-top: 0; background: var(--yellow);
       opacity: 0; animation: fadeIn .5s ease forwards .9s;
@@ -403,9 +403,9 @@
     .pslide-btn .pr { background: var(--yellow); color: var(--dark); border: 2px solid var(--dark); border-radius: 999px; padding: 4px 14px; font-size: 18px; white-space: nowrap; }
     .pslide-btn.alt { background: var(--teal); }
     .pslide-tag {
-      position: absolute; top: 14px; right: 14px; z-index: 2; font-family: 'BobbyJones', 'Bebas Neue', sans-serif;
+      position: absolute; top: 12px; left: 14px; z-index: 2; font-family: 'BobbyJones', 'Bebas Neue', sans-serif;
       font-size: 14px; letter-spacing: 2px; background: var(--red); color: var(--yellow); border: 3px solid var(--dark);
-      border-radius: 999px; padding: 4px 12px; box-shadow: 3px 3px 0 var(--dark); transform: rotate(4deg);
+      border-radius: 999px; padding: 4px 12px; box-shadow: 3px 3px 0 var(--dark); transform: rotate(-4deg);
     }
     .pc-arrow {
       position: absolute; top: 40%; z-index: 3; width: 52px; height: 52px; border-radius: 50%;
@@ -1007,7 +1007,7 @@
       .scard-hand.left  { left: -26px; top: 20%; }
       .scard-hand.right { right: -26px; top: 72%; }
       .scard-dog-bg { width: 140px; height: 140px; }
-      .hero-dog-row { height: 60vh; min-height: 360px; background: var(--yellow); }
+      .hero-dog-row { height: 26vh; min-height: 190px; background: var(--yellow); }
       .walking-dog { height: 160px; }
       .hero-btns { padding: 24px 16px 0; }
     }
@@ -1407,6 +1407,17 @@
   <div class="pcarousel" id="pcarousel">
     <button type="button" class="pc-arrow prev" aria-label="Anterior" onclick="pcMover(-1)">‹</button>
     <div class="pc-track" id="pc-track">
+      <article class="pslide gift" data-n="regalo">
+        <span class="pslide-tag">🎁 Precio ideal</span>
+        <a href="/comprar#regalo" class="pslide-img"><img src="pack-regalo.webp" alt="Firulais Cachupín pack de regalo" loading="lazy" decoding="async"></a>
+        <div class="pslide-body">
+          <span class="ltd">★ Edición limitada<span class="ltd-x">&nbsp;· Stock limitado</span></span>
+          <p class="pslide-kicker">Para regalar</p>
+          <h3 class="pslide-name">PACK DE REGALO</h3>
+          <p class="pslide-info">4 latas + vaso + empaque</p>
+          <div class="pslide-buy"><a href="/comprar" class="pslide-btn">Ver en tienda <span class="pr">→</span></a></div>
+        </div>
+      </article>
       <article class="pslide" data-n="1">
         
         <a href="/comprar" class="pslide-img"><img src="pack-1.webp" alt="Firulais Cachupín 1 lata" loading="lazy" decoding="async"></a>
@@ -1444,17 +1455,6 @@
           <p class="pslide-kicker">Para el carrete</p>
           <h3 class="pslide-name">PACK DE 12</h3>
           <p class="pslide-info">12 latas · 473 ml c/u</p>
-          <div class="pslide-buy"><a href="/comprar" class="pslide-btn">Ver en tienda <span class="pr">→</span></a></div>
-        </div>
-      </article>
-      <article class="pslide gift" data-n="regalo">
-        <span class="pslide-tag">🎁 Precio ideal</span>
-        <a href="/comprar" class="pslide-img"><img src="pack-regalo.webp" alt="Firulais Cachupín pack de regalo" loading="lazy" decoding="async"></a>
-        <div class="pslide-body">
-          <span class="ltd">★ Edición limitada<span class="ltd-x">&nbsp;· Stock limitado</span></span>
-          <p class="pslide-kicker">Para regalar</p>
-          <h3 class="pslide-name">PACK DE REGALO</h3>
-          <p class="pslide-info">4 latas + vaso + empaque</p>
           <div class="pslide-buy"><a href="/comprar" class="pslide-btn">Ver en tienda <span class="pr">→</span></a></div>
         </div>
       </article>

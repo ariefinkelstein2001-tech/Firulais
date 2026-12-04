@@ -314,6 +314,66 @@
       gap: 20px;
     }
 
+
+    /* ── CARRUSEL DE PACKS ── */
+    .sabores-desc { font-size: 19px; max-width: 640px; margin: -36px 0 34px; }
+    .pcarousel { position: relative; max-width: 1240px; margin: 0 auto; }
+    .pc-track {
+      display: flex; gap: 26px; overflow-x: auto; scroll-snap-type: x mandatory;
+      scroll-behavior: smooth; padding: 10px 6px 26px; scrollbar-width: none;
+    }
+    .pc-track::-webkit-scrollbar { display: none; }
+    .pslide {
+      flex: 0 0 calc((100% - 52px) / 3); scroll-snap-align: start; position: relative;
+      background: var(--white); border: 3px solid var(--dark); border-radius: 24px;
+      box-shadow: 7px 7px 0 var(--dark); overflow: hidden; display: flex; flex-direction: column;
+    }
+    .pslide.gift { background: #fff3c4; }
+    .pslide-img {
+      display: block; background: var(--yellow); border-bottom: 3px solid var(--dark); padding: 14px;
+      background-image: radial-gradient(circle, rgba(0,112,120,.12) 1.5px, transparent 1.5px); background-size: 22px 22px;
+    }
+    .pslide-img img { width: 100%; height: 240px; object-fit: contain; display: block; transition: transform .3s; }
+    .pslide:hover .pslide-img img { transform: scale(1.04) rotate(-1deg); }
+    .pslide-body { padding: 18px 20px 22px; display: flex; flex-direction: column; flex: 1; }
+    .pslide-kicker { font-weight: 800; font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--teal); }
+    .pslide-name { font-family: 'BobbyJones', 'Bebas Neue', sans-serif; font-size: 36px; line-height: 1; margin: 4px 0 6px; color: var(--dark); }
+    .pslide-info { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+    .pslide-per { font-size: 14px; font-weight: 700; color: var(--teal); min-height: 18px; margin-bottom: 14px; }
+    .pslide-buy { margin-top: auto; }
+    .pslide-btn {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-family: 'BobbyJones', 'Bebas Neue', sans-serif; font-size: 16px; letter-spacing: 2px;
+      padding: 8px 8px 8px 20px; border: 3px solid var(--dark); border-radius: 999px;
+      background: var(--red); color: var(--white); cursor: pointer; text-decoration: none;
+      box-shadow: 4px 4px 0 var(--dark); transition: transform .12s, box-shadow .12s;
+    }
+    .pslide-btn:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--dark); }
+    .pslide-btn .pr { background: var(--yellow); color: var(--dark); border: 2px solid var(--dark); border-radius: 999px; padding: 4px 14px; font-size: 18px; white-space: nowrap; }
+    .pslide-btn.alt { background: var(--teal); }
+    .pslide-tag {
+      position: absolute; top: 14px; right: 14px; z-index: 2; font-family: 'BobbyJones', 'Bebas Neue', sans-serif;
+      font-size: 14px; letter-spacing: 2px; background: var(--red); color: var(--yellow); border: 3px solid var(--dark);
+      border-radius: 999px; padding: 4px 12px; box-shadow: 3px 3px 0 var(--dark); transform: rotate(4deg);
+    }
+    .pc-arrow {
+      position: absolute; top: 40%; z-index: 3; width: 52px; height: 52px; border-radius: 50%;
+      background: var(--yellow); border: 3px solid var(--dark); box-shadow: 3px 3px 0 var(--dark);
+      font-size: 30px; line-height: 1; cursor: pointer; color: var(--dark);
+    }
+    .pc-arrow.prev { left: -26px; } .pc-arrow.next { right: -26px; }
+    .pc-arrow:hover { background: var(--red); color: var(--white); }
+    .pc-dots { display: flex; justify-content: center; gap: 10px; margin-top: 6px; }
+    .pc-dots button { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--dark); background: transparent; cursor: pointer; padding: 0; }
+    .pc-dots button.on { background: var(--red); }
+    .pc-more { text-align: center; margin-top: 30px; }
+    @media (max-width: 960px) { .pslide { flex-basis: calc((100% - 26px) / 2); } }
+    @media (max-width: 640px) {
+      .pslide { flex-basis: 84%; }
+      .pc-arrow { display: none; }
+      .sabores-desc { margin-top: -30px; }
+    }
+
     /* ── CARD ── */
     .scard {
       border: 3px solid var(--dark);
@@ -1276,52 +1336,66 @@
   <p class="section-tag">Nuestro Sabor</p>
   <h2 class="section-h2">LA FAMILIA</h2>
 
-  <div class="sabores-grid">
+  <p class="sabores-desc">Cachupín: chelada con limón de pica natural y sal de mar, lista para tomar. 473 ml · 4.5% ABV.</p>
 
-    <!-- ─── CACHUPIN ─── -->
-    <div class="scard">
-      <div class="scard-top c1">
-
-        <!-- ★ images/sprite-cachupin.png → 3 frames del perro uno al lado del otro ★ -->
-        <div class="scard-dog-bg" style="background-image:url('sprite-cachupin.png')"></div>
-
-        <div class="scard-hand left"><img src="mano-izq.png" alt=""></div>
-
-        <div class="scard-text">
-          <span class="scard-badge">Chelada</span>
-          <p class="scard-freelice">Free of Lice</p>
-          <h3 class="scard-name">FIRULAIS</h3>
-          <p class="scard-nick">Cachupin</p>
+  <div class="pcarousel" id="pcarousel">
+    <button type="button" class="pc-arrow prev" aria-label="Anterior" onclick="pcMover(-1)">‹</button>
+    <div class="pc-track" id="pc-track">
+      <article class="pslide" data-n="1">
+        
+        <a href="/comprar" class="pslide-img"><img src="pack-1.webp" alt="Firulais Cachupín 1 lata" loading="lazy" decoding="async"></a>
+        <div class="pslide-body">
+          <p class="pslide-kicker">Para probar</p>
+          <h3 class="pslide-name">1 LATA</h3>
+          <p class="pslide-info">1 lata · 473 ml</p>
+          <div class="pslide-buy"><a href="/comprar" class="pslide-btn">Ver en tienda <span class="pr">→</span></a></div>
         </div>
-
-        <div class="scard-can" id="can-cachupin">
-          <span class="can-badge" id="can-badge" aria-hidden="true"></span>
-          <img src="lata-cachupin.webp" alt="Cachupin">
+      </article>
+      <article class="pslide" data-n="4">
+        
+        <a href="/comprar" class="pslide-img"><img src="pack-4.webp" alt="Firulais Cachupín pack de 4" loading="lazy" decoding="async"></a>
+        <div class="pslide-body">
+          <p class="pslide-kicker">Para la junta chica</p>
+          <h3 class="pslide-name">PACK DE 4</h3>
+          <p class="pslide-info">4 latas · 473 ml c/u</p>
+          <div class="pslide-buy"><a href="/comprar" class="pslide-btn">Ver en tienda <span class="pr">→</span></a></div>
         </div>
-      </div>
-      <div class="scard-bottom">
-        <p class="scard-desc">Una chelada que mezcla lo cítrico del limón de pica natural y un golpe de sal de mar, pensada para el "Ready to Drink".</p>
-        <p class="scard-desc">Nació de la calle, como todo buen kiltro. Sin etiquetas finas ni discursos largos — solo una fórmula simple que funciona: cerveza fría, limón de pica, sal de mar, y listo.</p>
-        <p class="scard-abv">473 ML &nbsp;·&nbsp; 4.5% ABV</p>
-
-        <p class="pack-label">Elegí tu pack</p>
-        <div class="pack-options" id="pack-options">
-          <span class="pack-loading">Cargando packs…</span>
+      </article>
+      <article class="pslide" data-n="8">
+        
+        <a href="/comprar" class="pslide-img"><img src="pack-8.webp" alt="Firulais Cachupín pack de 8" loading="lazy" decoding="async"></a>
+        <div class="pslide-body">
+          <p class="pslide-kicker">Para la manada</p>
+          <h3 class="pslide-name">PACK DE 8</h3>
+          <p class="pslide-info">8 latas · 473 ml c/u</p>
+          <div class="pslide-buy"><a href="/comprar" class="pslide-btn">Ver en tienda <span class="pr">→</span></a></div>
         </div>
-
-        <p class="scard-price" id="precio-cachupin"></p>
-        <div class="scard-buy">
-          <div class="qty">
-            <button type="button" class="qty-btn" onclick="cambiarQty(-1)" aria-label="Restar">−</button>
-            <input id="qty-cachupin" class="qty-input" type="number" min="1" value="1" inputmode="numeric">
-            <button type="button" class="qty-btn" onclick="cambiarQty(1)" aria-label="Sumar">+</button>
-          </div>
-          <button type="button" class="btn-add" onclick="agregarCarrito()">Agregar al carrito</button>
+      </article>
+      <article class="pslide" data-n="12">
+        
+        <a href="/comprar" class="pslide-img"><img src="pack-12.webp" alt="Firulais Cachupín pack de 12" loading="lazy" decoding="async"></a>
+        <div class="pslide-body">
+          <p class="pslide-kicker">Para el carrete</p>
+          <h3 class="pslide-name">PACK DE 12</h3>
+          <p class="pslide-info">12 latas · 473 ml c/u</p>
+          <div class="pslide-buy"><a href="/comprar" class="pslide-btn">Ver en tienda <span class="pr">→</span></a></div>
         </div>
-      </div>
+      </article>
+      <article class="pslide gift" data-n="regalo">
+        <span class="pslide-tag">🎁 Precio ideal</span>
+        <a href="/comprar" class="pslide-img"><img src="pack-regalo.webp" alt="Firulais Cachupín pack de regalo" loading="lazy" decoding="async"></a>
+        <div class="pslide-body">
+          <p class="pslide-kicker">Para regalar</p>
+          <h3 class="pslide-name">PACK DE REGALO</h3>
+          <p class="pslide-info">4 latas + vaso + empaque</p>
+          <div class="pslide-buy"><a href="/comprar" class="pslide-btn">Ver en tienda <span class="pr">→</span></a></div>
+        </div>
+      </article>
     </div>
-
+    <button type="button" class="pc-arrow next" aria-label="Siguiente" onclick="pcMover(1)">›</button>
   </div>
+  <div class="pc-dots" id="pc-dots"></div>
+  <p class="pc-more"><a href="/comprar" class="btn btn-red">Ver todos los packs</a></p>
 </section>
 
 <!-- ══════════ MARQUEE 2 ══════════ -->
@@ -1487,7 +1561,6 @@
      compra" abre el checkout real de Shopify.
      ════════════════════════════════════════════════════════════ */
   let CACHUPIN = null;     // { title, currency, storeDomain, variants: [{variantId,title,price}] }
-  let packSel = null;      // variante (pack) elegida
   let carrito = [];        // [{ variantId, title, price, qty }]
   /* El carrito se comparte con /comprar vía localStorage */
   try { carrito = JSON.parse(localStorage.getItem('firu_cart') || '[]') || []; } catch (_) { carrito = []; }
@@ -1499,8 +1572,7 @@
     .then(r => r.ok ? r.json() : Promise.reject())
     .then(data => { CACHUPIN = data; renderPacks(); })
     .catch(() => {
-      const c = document.getElementById('pack-options');
-      if (c) c.innerHTML = '<span class="pack-loading">No se pudo conectar con la tienda.</span>';
+      /* sin conexión: los botones quedan como "Ver en tienda" */
     });
 
   function formatPrecio(value, currency) {
@@ -1511,65 +1583,76 @@
     } catch (e) { return '$' + n; }
   }
 
-  /* Pinta los packs disponibles y selecciona el primero por defecto */
+  /* Pinta precios y botones del carrusel de packs (La Familia) */
+  function varianteDe(n) {
+    if (!CACHUPIN || !CACHUPIN.variants) return null;
+    return CACHUPIN.variants.find(v => {
+      const t = String(v.title || '').toLowerCase();
+      const m = t.match(/\d+/);
+      if (m && Number(m[0]) === n) return true;
+      return n === 1 && /individual|unidad|unitari|single/.test(t);
+    }) || null;
+  }
   function renderPacks() {
-    const c = document.getElementById('pack-options');
-    if (!c || !CACHUPIN || !CACHUPIN.variants) return;
-    c.innerHTML = CACHUPIN.variants.map((v, idx) => `
-      <button type="button" class="pack-opt${idx === 0 ? ' sel' : ''}" data-idx="${idx}" onclick="elegirPack(${idx})">
-        <div class="pack-name">${v.title}</div>
-        <div class="pack-price">${formatPrecio(v.price, CACHUPIN.currency)}</div>
-      </button>`).join('');
-    elegirPack(0);
-  }
-
-  function packNum(title) {
-    const m = String(title || '').match(/\d+/);
-    return m ? m[0] : '';
-  }
-
-  function elegirPack(idx) {
-    if (!CACHUPIN || !CACHUPIN.variants[idx]) return;
-    packSel = CACHUPIN.variants[idx];
-    document.querySelectorAll('.pack-opt').forEach(b => {
-      b.classList.toggle('sel', Number(b.dataset.idx) === idx);
-    });
-    const p = document.getElementById('precio-cachupin');
-    if (p) p.textContent = formatPrecio(packSel.price, CACHUPIN.currency);
-    // Badge con el número del pack al lado de la lata
-    const badge = document.getElementById('can-badge');
-    if (badge) {
-      const n = packNum(packSel.title);
-      if (n) {
-        badge.innerHTML = `<span class="can-badge-num">×${n}</span><span class="can-badge-lbl">PACK</span>`;
-        badge.classList.add('show');
+    if (!CACHUPIN) return;
+    document.querySelectorAll('.pslide').forEach(card => {
+      const key = card.dataset.n;
+      const buy = card.querySelector('.pslide-buy');
+      let it = null;
+      if (key === 'regalo') {
+        const g = CACHUPIN.gift;
+        if (g) it = { variantId: g.variantId, title: g.title || 'Firulais Pack de Regalo', price: g.price };
+        else { buy.innerHTML = `<a href="/comprar" class="pslide-btn alt">Ver en tienda <span class="pr">${formatPrecio(12470, CACHUPIN.currency)}</span></a>`; return; }
       } else {
-        badge.classList.remove('show');
+        const v = varianteDe(Number(key));
+        if (v && v.available !== false) it = { variantId: v.variantId, title: (CACHUPIN.title || 'Firulais Cachupín') + ' · ' + v.title, price: v.price };
       }
-    }
+      if (!it) return;
+      card._item = it;
+      buy.innerHTML = `<button type="button" class="pslide-btn" onclick="agregarSlide(this)">Agregar <span class="pr">${formatPrecio(it.price, CACHUPIN.currency)}</span></button>`;
+    });
+  }
+  function agregarSlide(btn) {
+    const it = btn.closest('.pslide')._item;
+    if (!it) return;
+    const ex = carrito.find(i => String(i.variantId) === String(it.variantId));
+    if (ex) ex.qty += 1;
+    else carrito.push({ variantId: it.variantId, title: it.title, price: it.price, qty: 1 });
+    guardarCarrito(); renderCarrito(); abrirCarrito();
   }
 
-  function cambiarQty(delta) {
-    const el = document.getElementById('qty-cachupin');
-    if (!el) return;
-    el.value = Math.max(1, (parseInt(el.value, 10) || 1) + delta);
-  }
-
-  function agregarCarrito() {
-    if (!CACHUPIN || !packSel) {
-      alert('El carrito todavía no está conectado a Shopify.\n\nRevisá que el servidor tenga las variables SHOPIFY_STORE_DOMAIN y SHOPIFY_ADMIN_TOKEN, y que exista el producto "Cachupin" en la tienda.');
-      return;
+  /* Carrusel: flechas, puntos y avance automático (se pausa al interactuar) */
+  (function () {
+    const track = document.getElementById('pc-track');
+    const dots = document.getElementById('pc-dots');
+    if (!track || !dots) return;
+    const slides = () => Array.from(track.querySelectorAll('.pslide'));
+    const paso = () => { const s = slides(); return s.length > 1 ? s[1].offsetLeft - s[0].offsetLeft : track.clientWidth; };
+    const actual = () => Math.round(track.scrollLeft / paso());
+    const maxIdx = () => Math.max(0, Math.round((track.scrollWidth - track.clientWidth) / paso()));
+    function pintarDots() {
+      const n = maxIdx() + 1;
+      if (dots.children.length !== n) {
+        dots.innerHTML = Array.from({ length: n }, (_, i) => `<button type="button" aria-label="Ir al pack ${i + 1}"></button>`).join('');
+        Array.from(dots.children).forEach((d, i) => d.onclick = () => { ir(i); pausar(); });
+      }
+      Array.from(dots.children).forEach((d, i) => d.classList.toggle('on', i === Math.min(actual(), n - 1)));
     }
-    const el = document.getElementById('qty-cachupin');
-    const qty = el ? Math.max(1, parseInt(el.value, 10) || 1) : 1;
-    const nombre = (CACHUPIN.title || 'Firulais Cachupin') + ' · ' + packSel.title;
-    const item = carrito.find(i => i.variantId === packSel.variantId);
-    if (item) item.qty += qty;
-    else carrito.push({ variantId: packSel.variantId, title: nombre, price: packSel.price, qty: qty });
-    guardarCarrito();
-    renderCarrito();
-    abrirCarrito();
-  }
+    function ir(i) {
+      const m = maxIdx();
+      if (i > m) i = 0; if (i < 0) i = m;
+      track.scrollTo({ left: i * paso(), behavior: 'smooth' });
+    }
+    window.pcMover = d => { ir(actual() + d); pausar(); };
+    let timer = null, pausado = false;
+    function pausar() { pausado = true; clearInterval(timer); }
+    track.addEventListener('scroll', () => requestAnimationFrame(pintarDots), { passive: true });
+    track.addEventListener('pointerdown', pausar);
+    track.addEventListener('touchstart', pausar, { passive: true });
+    window.addEventListener('resize', pintarDots);
+    pintarDots();
+    timer = setInterval(() => { if (!pausado && !document.hidden) ir(actual() + 1); }, 4500);
+  })();
 
   function quitarItem(variantId) {
     carrito = carrito.filter(i => i.variantId !== variantId);

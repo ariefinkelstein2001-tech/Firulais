@@ -24,8 +24,9 @@ const API_VERSION = '2024-07';
    En la tienda hay más de un producto "Cachupin" (ej: mayorista ZORBO), así que
    apuntamos al ID correcto. Se puede sobrescribir con SHOPIFY_PRODUCT_ID en Railway. */
 const PRODUCT_ID = process.env.SHOPIFY_PRODUCT_ID || '10230364274983';
-/* Pack de Regalo (opcional): ID del producto en Shopify. Si no está, se busca por título. */
-const GIFT_PRODUCT_ID = process.env.SHOPIFY_GIFT_PRODUCT_ID || '';
+/* Pack de Regalo: "Pack de Regalo Firulais" en Shopify (4 latas + vaso + empaque, $12.470).
+   Se puede sobrescribir con SHOPIFY_GIFT_PRODUCT_ID en Railway. */
+const GIFT_PRODUCT_ID = process.env.SHOPIFY_GIFT_PRODUCT_ID || '10620028944679';
 
 /* ── Almacenamiento del ranking (archivo JSON) ──
    Para que el ranking PERSISTA entre deploys, montá un Volume en Railway

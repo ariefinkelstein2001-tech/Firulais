@@ -77,6 +77,19 @@
       box-shadow: 8px 8px 0 var(--dark); overflow: hidden; position: relative;
     }
     .prod.gift { background: #fff3c4; }
+    /* Etiqueta exclusiva: Edición limitada */
+    .ltd {
+      display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; width: fit-content;
+      font-family: 'BobbyJones', 'Bebas Neue', sans-serif; font-size: 13px; letter-spacing: 2px; text-transform: uppercase;
+      background: var(--dark); color: var(--yellow); border: 2px solid var(--yellow);
+      border-radius: 999px; padding: 4px 12px; box-shadow: 0 0 0 2px var(--dark);
+      background-image: linear-gradient(110deg, transparent 30%, rgba(254,224,74,.35) 50%, transparent 70%);
+      background-size: 250% 100%; animation: ltdShine 2.8s linear infinite;
+    }
+    .prod .ltd { margin: 0 0 14px; }
+    @keyframes ltdShine { from { background-position: 150% 0; } to { background-position: -100% 0; } }
+
+    .prod { scroll-margin-top: 110px; }
     .prod-img {
       background: var(--yellow); height: 100%; min-height: 300px;
       display: flex; align-items: center; justify-content: center; padding: 18px;
@@ -267,13 +280,14 @@
     </article>
 
     <!-- PACK REGALO -->
-    <article class="prod gift" data-n="regalo">
+    <article class="prod gift" data-n="regalo" id="regalo">
       <span class="prod-ribbon">🎁 PRECIO IDEAL</span>
       <div class="prod-img"><img src="pack-regalo.webp" alt="Pack de Regalo Firulais: 4 latas, vaso Firulais y empaque" loading="lazy"></div>
       <div class="prod-body">
         <p class="prod-kicker">Para regalar</p>
         <h2 class="prod-name display">PACK DE REGALO</h2>
-        <p class="prod-desc">4 latas de Cachupín + vaso Firulais + empaque de regalo. El detalle perfecto para cumpleaños, amigo secreto o para quedar bien con el suegro.</p>
+        <span class="ltd">★ Edición limitada<span class="ltd-x">&nbsp;· Stock limitado</span></span>
+        <p class="prod-desc">4 latas de Cachupín + vaso Firulais + empaque de regalo. El regalo perfecto para el cumple, el amigo secreto o para llegar como rey o reina a la junta.</p>
         <ul class="prod-info"><li>4 latas 473 ml</li><li>Vaso Firulais</li><li>Empaque de regalo</li></ul>
         <p class="prod-per"></p>
         <div class="prod-buy"></div>
@@ -318,7 +332,6 @@
      El carrito se guarda en localStorage ('firu_cart') y es el mismo que el del home.
      ════════════════════════════════════════════════════════════ */
   const GIFT_PRICE = 12470;
-  const INSTAGRAM = 'https://instagram.com/firulais_cl';
   let TIENDA = null;
   let carrito = [];
   try { carrito = JSON.parse(localStorage.getItem('firu_cart') || '[]') || []; } catch (_) { carrito = []; }
@@ -354,7 +367,7 @@
         const precio = item ? item.price : GIFT_PRICE;
         per.textContent = '4 latas + vaso + empaque, todo por ' + fmt(precio);
         if (!item) {
-          buy.innerHTML = `<a class="btn-price alt" href="${INSTAGRAM}" target="_blank" rel="noopener">Pedir por Instagram <span class="pr">${fmt(precio)}</span></a>`;
+          buy.innerHTML = `<button type="button" class="btn-price" onclick="regaloPronto()">Agregar <span class="pr">${fmt(precio)}</span></button>`;
           return;
         }
       } else {
@@ -381,6 +394,11 @@
         </div>
         <button type="button" class="btn-price" onclick="agregar(this)">Agregar <span class="pr">${fmt(item.price)}</span></button>`;
     });
+  }
+
+  /* Mientras el Pack de Regalo no exista en Shopify a $12.470 no se puede pagar en línea */
+  function regaloPronto() {
+    alert('¡El Pack de Regalo llega muy pronto a la tienda! 🎁\nMientras tanto puedes pedirlo por Instagram: @firulais_cl');
   }
 
   function qty(btn, d) {

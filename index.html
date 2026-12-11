@@ -390,8 +390,20 @@
     .pslide-img { position: relative; }
     .pslide-img .img-back { position: absolute; top: 14px; left: 14px; width: calc(100% - 28px); opacity: 0; }
     .pslide-img .img-front, .pslide-img .img-back { transition: transform .3s, opacity .35s ease; }
-    .pslide:hover .pslide-img .img-back { opacity: 1; }
-    .pslide:hover .pslide-img .img-front { opacity: 0; }
+    @media (hover: hover) {
+      .pslide:hover .pslide-img .img-back { opacity: 1; }
+      .pslide:hover .pslide-img .img-front { opacity: 0; }
+    }
+    .pslide-img.is-back .img-back { opacity: 1; }
+    .pslide-img.is-back .img-front { opacity: 0; }
+    .flip-hint { display: none; }
+    @media (hover: none) {
+      .flip-hint {
+        display: inline-block; position: absolute; right: 10px; bottom: 10px; z-index: 2;
+        background: var(--dark); color: var(--yellow); font-weight: 800; font-size: 11px; letter-spacing: 1px;
+        text-transform: uppercase; padding: 5px 10px; border-radius: 999px; pointer-events: none;
+      }
+    }
     .pslide-body { padding: 18px 20px 22px; display: flex; flex-direction: column; flex: 1; }
     .pslide-kicker { font-weight: 800; font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--teal); }
     .pslide-name { font-family: 'BobbyJones', 'Bebas Neue', sans-serif; font-size: 36px; line-height: 1; margin: 4px 0 6px; color: var(--dark); }
@@ -1415,7 +1427,7 @@
     <div class="pc-track" id="pc-track">
       <article class="pslide gift" data-n="regalo">
         <span class="pslide-tag">🎁 Precio ideal</span>
-        <a href="/comprar#regalo" class="pslide-img"><img class="img-front" src="pack-regalo.webp" alt="Firulais Cachupín pack de regalo" loading="lazy" decoding="async"><img class="img-back" src="pack-regalo-atras.webp" alt="" loading="lazy" decoding="async"></a>
+        <a href="/comprar#regalo" class="pslide-img"><img class="img-front" src="pack-regalo.webp" alt="Firulais Cachupín pack de regalo" loading="lazy" decoding="async"><img class="img-back" src="pack-regalo-atras.webp" alt="" loading="lazy" decoding="async"><span class="flip-hint" aria-hidden="true">↻ Toca para ver atrás</span></a>
         <div class="pslide-body">
           <span class="ltd">★ Edición limitada<span class="ltd-x">&nbsp;· Stock limitado</span></span>
           <p class="pslide-kicker">Para regalar</p>
@@ -2438,5 +2450,17 @@
   });
 </script>
 
+<script>
+  /* Pack de Regalo en celular (sin mouse): un toque en la foto muestra la parte posterior; otro toque vuelve al frente */
+  (function () {
+    if (!window.matchMedia('(hover: none)').matches) return;
+    document.querySelectorAll('.pslide-img:has(.img-back)').forEach(function (el) {
+      el.addEventListener('click', function (e) {
+        e.preventDefault();
+        el.classList.toggle('is-back');
+      });
+    });
+  })();
+</script>
 </body>
 </html>

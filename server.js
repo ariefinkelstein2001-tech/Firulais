@@ -237,6 +237,108 @@ app.get('/api/cachupin', async (req, res) => {
   }
 });
 
+/* ════════════════════════════════════════════════════════════
+   INSTAGRAM (@firulais_cl) — feed real para la sección del final del home
+   Usa la "Instagram API with Instagram Login" de Meta (cuenta Business/Creator).
+   Variable de entorno en Railway:
+     INSTAGRAM_ACCESS_TOKEN → token de larga duración (IGAA..., dura 60 días)
+   El servidor lo renueva solo cada ~7 días y guarda el token nuevo en DATA_DIR
+   (montá un Volume en Railway para que la renovación sobreviva a los deploys).
+   Las fotos se sirven a través de /api/instagram/img/:id porque el CDN de
+   Instagram bloquea mostrarlas directo desde otro dominio.
+   ════════════════════════════════════════════════════════════ */
+const IG_TOKEN_FILE = path.join(DATA_DIR, 'ig-token.json');
+const IG_CACHE_MS = 30 * 60 * 1000;           // refresca el feed cada 30 min
+const IG_REFRESH_MS = 7 * 24 * 60 * 60 * 1000; // renueva el token cada 7 días
+let igCache = { at: 0, posts: [] };
+const igImgCache = new Map();                  // id → { at, buf, type }
+
+function igLeerToken() {
+  try {
+    const saved = JSON.parse(fs.readFileSync(IG_TOKEN_FILE, 'utf8'));
+    if (saved && saved.token) return saved;
+  } catch (_) {}
+  return process.env.INSTAGRAM_ACCESS_TOKEN ? { token: process.env.INSTAGRAM_ACCESS_TOKEN, at: 0 } : null;
+}
+async function igToken() {
+  const t = igLeerToken();
+  if (!t) return null;
+  if (Date.now() - (t.at || 0) > IG_REFRESH_MS) {
+    try {
+      const r = await fetch(`https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=${encodeURIComponent(t.token)}`);
+      const j = await r.json();
+      if (j.access_token) {
+        const nuevo = { token: j.access_token, at: Date.now() };
+        try { fs.writeFileSync(IG_TOKEN_FILE, JSON.stringify(nuevo)); } catch (_) {}
+        return nuevo.token;
+      }
+      console.error('Instagram: no se pudo renovar el token', j.error && j.error.message);
+    } catch (e) { console.error('Instagram refresh:', e.message); }
+  }
+  return t.token;
+}
+async function igPosts() {
+  if (igCache.posts.length && Date.now() - igCache.at < IG_CACHE_MS) return igCache.posts;
+  const token = await igToken();
+  if (!token) return [];
+  const fields = 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp';
+  const r = await fetch(`https://graph.instagram.com/me/media?fields=${fields}&limit=15&access_token=${encodeURIComponent(token)}`);
+  const j = await r.json();
+  if (!r.ok || !Array.isArray(j.data)) throw new Error((j.error && j.error.message) || 'Respuesta inválida de Instagram');
+  igCache = {
+    at: Date.now(),
+    posts: j.data
+      .map(p => ({
+        id: p.id,
+        type: p.media_type,                                   // IMAGE | VIDEO | CAROUSEL_ALBUM
+        src: p.media_type === 'VIDEO' ? p.thumbnail_url : p.media_url,
+        permalink: p.permalink,
+        caption: (p.caption || '').slice(0, 140)
+      }))
+      .filter(p => p.src)
+  };
+  igImgCache.clear();
+  return igCache.posts;
+}
+
+app.get('/api/instagram', async (req, res) => {
+  try {
+    const posts = await igPosts();
+    res.set('Cache-Control', 'public, max-age=600');
+    res.json({
+      ok: true,
+      posts: posts.map(p => ({ id: p.id, type: p.type, permalink: p.permalink, caption: p.caption, img: `/api/instagram/img/${p.id}` }))
+    });
+  } catch (e) {
+    console.error('Instagram:', e.message);
+    res.json({ ok: false, posts: [] }); // la web usa la grilla de respaldo
+  }
+});
+
+app.get('/api/instagram/img/:id', async (req, res) => {
+  try {
+    const id = String(req.params.id);
+    const hit = igImgCache.get(id);
+    if (hit) return res.set({ 'Content-Type': hit.type, 'Cache-Control': 'public, max-age=3600' }).send(hit.buf);
+    const post = (await igPosts()).find(p => p.id === id);
+    if (!post) return res.status(404).end();
+    const r = await fetch(post.src);
+    if (!r.ok) return res.status(502).end();
+    let buf = Buffer.from(await r.arrayBuffer());
+    let type = r.headers.get('content-type') || 'image/jpeg';
+    try {
+      const sharp = require('sharp');
+      buf = await sharp(buf).resize({ width: 640, withoutEnlargement: true }).webp({ quality: 78 }).toBuffer();
+      type = 'image/webp';
+    } catch (_) { /* si sharp falla, se manda la original */ }
+    igImgCache.set(id, { at: Date.now(), buf, type });
+    res.set({ 'Content-Type': type, 'Cache-Control': 'public, max-age=3600' }).send(buf);
+  } catch (e) {
+    console.error('Instagram img:', e.message);
+    res.status(502).end();
+  }
+});
+
 /* Chequeo rápido de configuración (abrir en el navegador: /api/health) */
 app.get('/api/health', (req, res) => {
   res.json({
@@ -245,7 +347,8 @@ app.get('/api/health', (req, res) => {
     hasShopify: !!(process.env.SHOPIFY_STORE_DOMAIN && process.env.SHOPIFY_ADMIN_TOKEN),
     hasKlaviyoKey: !!process.env.KLAVIYO_PRIVATE_KEY,
     klaviyoKeyPrefix: (process.env.KLAVIYO_PRIVATE_KEY || '').slice(0, 3),
-    klaviyoList: process.env.KLAVIYO_LIST_ID || 'S2grGC'
+    klaviyoList: process.env.KLAVIYO_LIST_ID || 'S2grGC',
+    hasInstagram: !!igLeerToken()
   });
 });
 

@@ -972,6 +972,10 @@
       background: var(--yellow); color: var(--dark); border: 2px solid var(--dark);
       padding: 4px 10px; border-radius: 999px; transform: rotate(6deg);
     }
+    .ig-type {
+      position: absolute; top: 10px; right: 10px; z-index: 2; width: 22px; height: 22px;
+      filter: drop-shadow(0 1px 3px rgba(0,0,0,.6)); pointer-events: none;
+    }
     .btn-ig {
       display: inline-flex; align-items: center; gap: 12px;
       font-family: 'BobbyJones', 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 3px;
@@ -2545,6 +2549,28 @@
       btn.closest('.flip').classList.toggle('is-back');
     });
   });
+</script>
+
+<!-- Instagram: reemplaza la grilla de respaldo por los posts reales de @firulais_cl -->
+<script>
+(function () {
+  var grid = document.querySelector('#instagram .ig-grid');
+  if (!grid || !window.fetch) return;
+  var ICON = {
+    VIDEO: '<svg class="ig-type" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
+    CAROUSEL_ALBUM: '<svg class="ig-type" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="7" y="7" width="14" height="14" rx="2" fill="#fff"/><path d="M3 17V5a2 2 0 0 1 2-2h12"/></svg>'
+  };
+  function esc(t) { return String(t || '').replace(/[&<>"]/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+  fetch('/api/instagram').then(function (r) { return r.json(); }).then(function (d) {
+    var posts = (d && d.posts) || [];
+    if (posts.length < 6) return; // pocos posts: se queda la grilla de diseño
+    grid.innerHTML = posts.slice(0, 10).map(function (p) {
+      var alt = p.caption ? esc(p.caption) : 'Post de Firulais en Instagram';
+      return '<a class="ig-tile" href="' + esc(p.permalink) + '" target="_blank" rel="noopener" aria-label="Ver post en Instagram">' +
+        '<img src="' + esc(p.img) + '" alt="' + alt + '" loading="lazy" decoding="async">' + (ICON[p.type] || '') + '</a>';
+    }).join('');
+  }).catch(function () {});
+})();
 </script>
 </body>
 </html>

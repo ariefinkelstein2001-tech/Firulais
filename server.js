@@ -239,18 +239,21 @@ app.get('/api/cachupin', async (req, res) => {
 
 /* ════════════════════════════════════════════════════════════
    INSTAGRAM (@firulais_cl) — feed real para la sección del final del home
-   Usa la "Instagram API with Instagram Login" de Meta (cuenta Business/Creator).
-   Variable de entorno en Railway:
-     INSTAGRAM_ACCESS_TOKEN → token de larga duración (IGAA..., dura 60 días)
-   El servidor lo renueva solo cada ~7 días y guarda el token nuevo en DATA_DIR
-   (montá un Volume en Railway para que la renovación sobreviva a los deploys).
+   Acepta dos tipos de token en INSTAGRAM_ACCESS_TOKEN (Railway):
+     IGAA... → "Instagram API with Instagram Login" (dura 60 días; el servidor
+               lo renueva solo cada ~7 días y lo guarda en DATA_DIR).
+     EAA...  → token de Usuario del sistema del portafolio comercial (no vence).
+               Usa graph.facebook.com con el ID de la cuenta de Instagram
+               (INSTAGRAM_USER_ID, por defecto el de @firulais_cl).
    Las fotos se sirven a través de /api/instagram/img/:id porque el CDN de
    Instagram bloquea mostrarlas directo desde otro dominio.
    ════════════════════════════════════════════════════════════ */
+const IG_USER_ID = process.env.INSTAGRAM_USER_ID || '17841428737111618'; // @firulais_cl
 const IG_TOKEN_FILE = path.join(DATA_DIR, 'ig-token.json');
 const IG_CACHE_MS = 30 * 60 * 1000;           // refresca el feed cada 30 min
 const IG_REFRESH_MS = 7 * 24 * 60 * 60 * 1000; // renueva el token cada 7 días
 let igCache = { at: 0, posts: [] };
+let igLastError = null;
 const igImgCache = new Map();                  // id → { at, buf, type }
 
 function igLeerToken() {
@@ -263,6 +266,7 @@ function igLeerToken() {
 async function igToken() {
   const t = igLeerToken();
   if (!t) return null;
+  if (!t.token.startsWith('IG')) return t.token; // EAA (usuario del sistema): no se renueva
   if (Date.now() - (t.at || 0) > IG_REFRESH_MS) {
     try {
       const r = await fetch(`https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=${encodeURIComponent(t.token)}`);
@@ -282,9 +286,13 @@ async function igPosts() {
   const token = await igToken();
   if (!token) return [];
   const fields = 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp';
-  const r = await fetch(`https://graph.instagram.com/me/media?fields=${fields}&limit=15&access_token=${encodeURIComponent(token)}`);
+  const base = token.startsWith('IG')
+    ? 'https://graph.instagram.com/me/media'
+    : `https://graph.facebook.com/v21.0/${IG_USER_ID}/media`;
+  const r = await fetch(`${base}?fields=${fields}&limit=15&access_token=${encodeURIComponent(token)}`);
   const j = await r.json();
   if (!r.ok || !Array.isArray(j.data)) throw new Error((j.error && j.error.message) || 'Respuesta inválida de Instagram');
+  igLastError = null;
   igCache = {
     at: Date.now(),
     posts: j.data
@@ -311,6 +319,7 @@ app.get('/api/instagram', async (req, res) => {
     });
   } catch (e) {
     console.error('Instagram:', e.message);
+    igLastError = e.message;
     res.json({ ok: false, posts: [] }); // la web usa la grilla de respaldo
   }
 });
@@ -348,7 +357,9 @@ app.get('/api/health', (req, res) => {
     hasKlaviyoKey: !!process.env.KLAVIYO_PRIVATE_KEY,
     klaviyoKeyPrefix: (process.env.KLAVIYO_PRIVATE_KEY || '').slice(0, 3),
     klaviyoList: process.env.KLAVIYO_LIST_ID || 'S2grGC',
-    hasInstagram: !!igLeerToken()
+    hasInstagram: !!igLeerToken(),
+    instagramPosts: igCache.posts.length,
+    instagramError: igLastError
   });
 });
 

@@ -4,3 +4,4 @@ npm-debug.log
 .DS_Store
 scores.json
 optimize-images.js
+ig-token.json

@@ -913,6 +913,91 @@
     }
 
     /* ══════════════════════════════
+       INSTAGRAM
+    ══════════════════════════════ */
+    #instagram {
+      background: var(--dark); padding: 90px 60px 100px; text-align: center;
+      border-top: 4px solid var(--dark); position: relative; overflow: hidden;
+    }
+    #instagram .section-tag { color: var(--teal); }
+    .ig-handle {
+      display: inline-block; font-family: 'BobbyJones', 'Bebas Neue', sans-serif;
+      font-size: clamp(38px, 6vw, 72px); letter-spacing: 2px; line-height: 1;
+      color: var(--yellow); text-decoration: none; margin-bottom: 14px;
+      transition: transform .2s cubic-bezier(.2,.8,.3,1.4), color .2s;
+    }
+    .ig-at { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; margin-right: 2px; }
+    .ig-handle:hover { transform: rotate(-2deg) scale(1.04); color: var(--cream); }
+    .ig-sub { font-size: 17px; color: rgba(244,230,226,.75); margin-bottom: 44px; }
+    .ig-sub strong { color: var(--cream); }
+    .ig-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
+      max-width: 1100px; margin: 0 auto 48px;
+    }
+    .ig-tile {
+      position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden;
+      background: var(--dark); text-decoration: none; color: inherit;
+    }
+    .ig-tile > img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+    .ig-tile:hover > img { transform: scale(1.07); }
+    .ig-tile::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: rgba(17,17,17,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FEE04A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='2' width='20' height='20' rx='5'/%3E%3Ccircle cx='12' cy='12' r='4.5'/%3E%3Ccircle cx='17.5' cy='6.5' r='1' fill='%23FEE04A' stroke='none'/%3E%3C/svg%3E") center / 46px no-repeat;
+      opacity: 0; transition: opacity .25s ease;
+    }
+    .ig-tile:hover::after, .ig-tile:focus-visible::after { opacity: 1; }
+    /* tiles de diseño (estilo post) */
+    .ig-card {
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 18px 16px; text-align: left; height: 100%;
+    }
+    .ig-card-t, .ig-card-s { position: relative; z-index: 1; }
+    .ig-card-t {
+      font-family: 'BobbyJones', 'Bebas Neue', sans-serif; line-height: .92;
+      font-size: clamp(22px, 2.6vw, 34px); letter-spacing: 1px;
+    }
+    .ig-card-s { font-size: 13px; font-weight: 700; line-height: 1.3; }
+    .ig-card img { position: absolute; pointer-events: none; transition: transform .45s cubic-bezier(.2,.8,.3,1.3); }
+    .ig-tile:hover .ig-card img { transform: rotate(-8deg) scale(1.06); }
+    .ig-yellow { background: var(--yellow); color: var(--dark); }
+    .ig-red    { background: var(--red);    color: var(--yellow); }
+    .ig-teal   { background: var(--teal);   color: var(--cream); }
+    .ig-cream  { background: var(--cream);  color: var(--red); }
+    .ig-yellow .ig-card-t { color: var(--red); }
+    .ig-teal .ig-card-t { color: var(--yellow); }
+    .ig-cream .ig-card-s { color: var(--dark); }
+    .ig-sticker {
+      position: absolute; bottom: 16px; right: 12px; z-index: 2;
+      font-family: 'BobbyJones', 'Bebas Neue', sans-serif; font-size: 13px; letter-spacing: 1px;
+      background: var(--yellow); color: var(--dark); border: 2px solid var(--dark);
+      padding: 4px 10px; border-radius: 999px; transform: rotate(6deg);
+    }
+    .ig-type {
+      position: absolute; top: 10px; right: 10px; z-index: 2; width: 22px; height: 22px;
+      filter: drop-shadow(0 1px 3px rgba(0,0,0,.6)); pointer-events: none;
+    }
+    .btn-ig {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-family: 'BobbyJones', 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 3px;
+      background: var(--yellow); color: var(--dark); text-decoration: none;
+      padding: 16px 44px; border: 4px solid var(--cream); border-radius: 50px;
+      box-shadow: 6px 6px 0 var(--red);
+      transition: transform .12s, box-shadow .12s;
+    }
+    .btn-ig:hover { transform: translate(-3px,-3px); box-shadow: 9px 9px 0 var(--red); }
+    .btn-ig svg { width: 26px; height: 26px; flex: none; }
+    @media (max-width: 960px) {
+      #instagram { padding: 70px 24px 80px; }
+      .ig-grid { grid-template-columns: repeat(3, 1fr); }
+      .ig-grid .ig-tile:nth-child(n+10) { display: none; }
+    }
+    @media (max-width: 520px) {
+      .ig-grid { grid-template-columns: repeat(2, 1fr); gap: 4px; }
+      .ig-grid .ig-tile:nth-child(n+9) { display: none; }
+      .btn-ig { font-size: 18px; padding: 14px 28px; }
+    }
+
+    /* ══════════════════════════════
        FOOTER
     ══════════════════════════════ */
     footer {
@@ -1501,57 +1586,6 @@
   </div>
 </div>
 
-<!-- ══════════ NOSOTROS ══════════ -->
-<section id="nosotros">
-  <p class="section-tag">Nuestra Historia</p>
-  <h2 class="section-h2">LIBRES DESDE EL PRIMER LADRIDO</h2>
-
-  <div class="nosotros-grid">
-    <p class="nosotros-lead">
-      Firulais nace de una expresión que cruzó fronteras: <strong>"free of lice"</strong> libre de pulgas, la frase que usaban los perros callejeros para poder cruzar limpios de un lado a otro. Con el tiempo se transformó en "firulais", el nombre que le ponemos a esos quiltros mestizos que se ganan el cariño de todo el barrio sin siquiera proponérselo.
-    </p>
-
-    <p class="nosotros-text">
-      Esa es la esencia que nos representa: <strong>libres, cercanos, sin pretensiones.</strong>
-    </p>
-
-    <p class="nosotros-text">
-      No somos una marca que busca imponerse. Somos esa presencia que aparece justo cuando hay buena onda, una junta improvisada, una terraza, una playa, un after office que se alargó más de la cuenta. Ahí estamos, como el perro del barrio que nunca falta.
-    </p>
-
-    <p class="nosotros-tag-line">¿Qué tomamos?</p>
-    <p class="nosotros-text">
-      Cervezas artesanales mixeadas, listas para tomar. Sabores naturales, ingredientes de verdad, cero preparación. Se abren y se disfrutan, así de simple.
-    </p>
-
-    <p class="nosotros-close">Más que una bebida, una forma de compartir. 🐾</p>
-
-    <hr class="nosotros-divider">
-
-    <h3 class="nosotros-sub">Cómo nació</h3>
-
-    <p class="nosotros-text">
-      Firulais nació de las ganas de hacer craft mix de verdad: cervezas artesanales mezcladas con sabores naturales, pensadas para los amantes de la chela que quieren algo distinto a lo de siempre.
-    </p>
-
-    <p class="nosotros-text">
-      Queríamos entregarle a esa comunidad nuevas variantes y sabores que no existían en el mercado. Combinaciones que se sintieran frescas, auténticas y con personalidad propia, sin perder nunca el carácter de una buena cerveza artesanal de base.
-    </p>
-
-    <p class="nosotros-text">
-      En junio de 2026 lanzamos oficialmente con Cachupín, nuestra primera chela mixeada con limón natural y sal de mar. Lo hicimos documentando el proceso día a día, en primera persona, en una serie que llamamos <strong>"Día X de 50"</strong>, 50 días para llegar a las primeras 1.000 latas vendidas y a una comunidad de 10.000 personas que se sumaran a la manada.
-    </p>
-
-    <p class="nosotros-text">
-      No lanzamos con una gran producción ni un gran presupuesto. Lanzamos con ganas, con una idea clara y con la convicción de que las mejores marcas se construyen igual que las amistades: apareciendo, siendo consistentes y ganándose el cariño de la gente una junta a la vez.
-    </p>
-
-    <p class="nosotros-text">
-      Desde ahí no hemos parado, de las primeras latas a las terrazas, bares y eventos de todo Santiago, siempre con la misma regla: <strong>nada de impostura, puro Firulais.</strong>
-    </p>
-  </div>
-</section>
-
 <!-- ══════════ AMBIENTE ══════════ -->
 <section id="ambiente">
   <p class="section-tag">Firulais en la Calle</p>
@@ -1571,6 +1605,61 @@
   <h2 class="cta-h2">¿LISTO PARA<br>EL PRIMER SORBO?</h2>
   <p class="cta-sub">Pide tu pack ahora</p>
   <a href="/comprar" class="btn-cta">COMPRAR AHORA</a>
+</section>
+
+<!-- ══════════ INSTAGRAM ══════════ -->
+<section id="instagram">
+  <p class="section-tag">Síguenos en Instagram</p>
+  <a class="ig-handle" href="https://www.instagram.com/firulais_cl/" target="_blank" rel="noopener"><span class="ig-at">@</span>FIRULAIS_CL</a>
+  <p class="ig-sub">Reacciones, carretes y la jauría completa. <strong>Únete a la manada.</strong></p>
+
+  <div class="ig-grid">
+    <a class="ig-tile" href="https://www.instagram.com/firulais_cl/" target="_blank" rel="noopener" aria-label="Ver en Instagram"><img src="ambiente1.webp" alt="Firulais en la calle" loading="lazy" decoding="async"></a>
+    <a class="ig-tile ig-yellow" href="https://www.instagram.com/firulais_cl/" target="_blank" rel="noopener" aria-label="Ver en Instagram">
+      <div class="ig-card">
+        <span class="ig-card-t">LA PRIMERA<br>CRAFT MIX<br>DE CHILE</span>
+        <span class="ig-card-s">Artesanal, natural<br>y sin aditivos</span>
+        <img src="lata-cachupin.webp" alt="" loading="lazy" style="width:58%;right:-6%;bottom:-4%;">
+      </div>
+    </a>
+    <a class="ig-tile" href="https://www.instagram.com/firulais_cl/" target="_blank" rel="noopener" aria-label="Ver en Instagram"><img src="ambiente3.webp" alt="Michelada con Firulais" loading="lazy" decoding="async"></a>
+    <a class="ig-tile ig-red" href="https://www.instagram.com/firulais_cl/" target="_blank" rel="noopener" aria-label="Ver en Instagram">
+      <span class="ig-sticker">¡NUEVO!</span>
+      <div class="ig-card">
+        <span class="ig-card-t">PERRÍSIMA</span>
+        <img src="pack-regalo.webp" alt="" loading="lazy" style="width:96%;left:2%;bottom:14%;">
+        <span class="ig-card-s" style="color:var(--cream)">Pack regalo<br>disponible</span>
+      </div>
+    </a>
+    <a class="ig-tile" href="https://www.instagram.com/firulais_cl/" target="_blank" rel="noopener" aria-label="Ver en Instagram"><img src="ambiente2.webp" alt="Latas de Firulais en el refri" loading="lazy" decoding="async"></a>
+    <a class="ig-tile ig-teal" href="https://www.instagram.com/firulais_cl/" target="_blank" rel="noopener" aria-label="Ver en Instagram">
+      <div class="ig-card">
+        <span class="ig-card-t">¿YA CONOCES<br>FIRULAIS?</span>
+        <img src="pack-4.webp" alt="" loading="lazy" style="width:92%;left:4%;bottom:-2%;">
+      </div>
+    </a>
+    <a class="ig-tile" href="https://www.instagram.com/firulais_cl/" target="_blank" rel="noopener" aria-label="Ver en Instagram"><img src="ambiente4.webp" alt="Sirviendo Firulais en vaso preparado" loading="lazy" decoding="async"></a>
+    <a class="ig-tile ig-cream" href="https://www.instagram.com/firulais_cl/" target="_blank" rel="noopener" aria-label="Ver en Instagram">
+      <div class="ig-card">
+        <span class="ig-card-t">CALLEJERO<br>POR NATURALEZA</span>
+        <img src="perroo.png" alt="" loading="lazy" style="width:72%;right:-4%;bottom:-2%;">
+        <span class="ig-card-s">Est. 2025</span>
+      </div>
+    </a>
+    <a class="ig-tile" href="https://www.instagram.com/firulais_cl/" target="_blank" rel="noopener" aria-label="Ver en Instagram"><img src="pack-12.webp" alt="Pack de 12 Firulais" loading="lazy" decoding="async" style="background:var(--yellow);object-fit:contain;padding:8%;"></a>
+    <a class="ig-tile ig-red" href="https://www.instagram.com/firulais_cl/" target="_blank" rel="noopener" aria-label="Seguir a Firulais en Instagram">
+      <div class="ig-card" style="justify-content:center;align-items:center;text-align:center;gap:14px;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#FEE04A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="#FEE04A" stroke="none"/></svg>
+        <span class="ig-card-t">SÍGUENOS</span>
+        <span class="ig-card-s" style="color:var(--cream)">@firulais_cl</span>
+      </div>
+    </a>
+  </div>
+
+  <a class="btn-ig" href="https://www.instagram.com/firulais_cl/" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    SEGUIR EN INSTAGRAM
+  </a>
 </section>
 
 <!-- ══════════ FOOTER ══════════ -->
@@ -2460,6 +2549,28 @@
       btn.closest('.flip').classList.toggle('is-back');
     });
   });
+</script>
+
+<!-- Instagram: reemplaza la grilla de respaldo por los posts reales de @firulais_cl -->
+<script>
+(function () {
+  var grid = document.querySelector('#instagram .ig-grid');
+  if (!grid || !window.fetch) return;
+  var ICON = {
+    VIDEO: '<svg class="ig-type" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
+    CAROUSEL_ALBUM: '<svg class="ig-type" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="7" y="7" width="14" height="14" rx="2" fill="#fff"/><path d="M3 17V5a2 2 0 0 1 2-2h12"/></svg>'
+  };
+  function esc(t) { return String(t || '').replace(/[&<>"]/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+  fetch('/api/instagram').then(function (r) { return r.json(); }).then(function (d) {
+    var posts = (d && d.posts) || [];
+    if (posts.length < 6) return; // pocos posts: se queda la grilla de diseño
+    grid.innerHTML = posts.slice(0, 10).map(function (p) {
+      var alt = p.caption ? esc(p.caption) : 'Post de Firulais en Instagram';
+      return '<a class="ig-tile" href="' + esc(p.permalink) + '" target="_blank" rel="noopener" aria-label="Ver post en Instagram">' +
+        '<img src="' + esc(p.img) + '" alt="' + alt + '" loading="lazy" decoding="async">' + (ICON[p.type] || '') + '</a>';
+    }).join('');
+  }).catch(function () {});
+})();
 </script>
 </body>
 </html>

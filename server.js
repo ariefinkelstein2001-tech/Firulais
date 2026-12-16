@@ -348,6 +348,94 @@ app.get('/api/instagram/img/:id', async (req, res) => {
   }
 });
 
+/* ════════════════════════════════════════════════════════════
+   COTIZACIONES DE EVENTOS (/eventos)
+   - Guarda cada solicitud en DATA_DIR/eventos.json (montá un Volume en Railway
+     con DATA_DIR=/data para que no se borren con cada deploy).
+   - La manda a Klaviyo como evento "Cotización Evento Firulais" en el perfil
+     del cliente: con un Flow en Klaviyo disparado por ese evento, el equipo
+     recibe un correo por cada solicitud.
+   - Se pueden ver en /api/admin/eventos (header x-admin-key = ADMIN_STATS_KEY).
+   ════════════════════════════════════════════════════════════ */
+const EVENTOS_FILE = path.join(DATA_DIR, 'eventos.json');
+function leerEventos() {
+  try { return JSON.parse(fs.readFileSync(EVENTOS_FILE, 'utf8')); } catch (_) { return []; }
+}
+const evTxt = (v, max) => String(v == null ? '' : v).trim().slice(0, max);
+const evNum = (v, max) => Math.min(max, Math.max(0, parseInt(v, 10) || 0));
+
+app.post('/api/eventos', async (req, res) => {
+  const b = req.body || {};
+  if (b.web) return res.json({ ok: true }); // honeypot: bots
+  const ev = {
+    id: crypto.randomUUID(),
+    creado: new Date().toISOString(),
+    nombre: evTxt(b.nombre, 120),
+    email: evTxt(b.email, 160).toLowerCase(),
+    telefono: evTxt(b.telefono, 20),
+    fecha: evTxt(b.fecha, 20),
+    comuna: evTxt(b.comuna, 80),
+    tipo: evTxt(b.tipo, 40),
+    asistentes: evNum(b.asistentes, 100000),
+    horas: evNum(b.horas, 48),
+    latas_cajas: evNum(b.latas_cajas, 10000),
+    barriles: evNum(b.barriles, 1000),
+    barril_litros: evNum(b.barril_litros, 100),
+    descripcion: evTxt(b.descripcion, 2000),
+    total_referencial: evNum(b.total_referencial, 1e9),
+    a_cotizar: !!b.a_cotizar,
+    resumen: evTxt(b.resumen, 1500)
+  };
+  if (ev.nombre.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(ev.email) || !ev.comuna ||
+      !ev.asistentes || !ev.horas || (!ev.latas_cajas && !ev.barriles)) {
+    return res.status(400).json({ ok: false, error: 'Faltan datos del formulario' });
+  }
+
+  const lista = leerEventos();
+  lista.push(ev);
+  let guardado = true;
+  try { fs.writeFileSync(EVENTOS_FILE, JSON.stringify(lista.slice(-2000))); }
+  catch (e) { guardado = false; console.error('No se pudo guardar evento:', e.message); }
+  console.log('Nueva cotización de evento:', ev.id, ev.email, ev.comuna, ev.resumen);
+
+  let enKlaviyo = false;
+  const PRIV = process.env.KLAVIYO_PRIVATE_KEY;
+  if (PRIV) {
+    const [first, ...rest] = ev.nombre.split(/\s+/);
+    try {
+      const r = await fetch('https://a.klaviyo.com/api/events/', {
+        method: 'POST',
+        headers: { 'Authorization': `Klaviyo-API-Key ${PRIV}`, 'revision': '2024-10-15', 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ data: { type: 'event', attributes: {
+          metric: { data: { type: 'metric', attributes: { name: 'Cotización Evento Firulais' } } },
+          profile: { data: { type: 'profile', attributes: Object.assign(
+            { email: ev.email, first_name: first, last_name: rest.join(' ') || undefined },
+            /^\+569\d{8}$/.test(ev.telefono) ? { phone_number: ev.telefono } : {}
+          ) } },
+          properties: {
+            fecha: ev.fecha, comuna: ev.comuna, tipo: ev.tipo, asistentes: ev.asistentes, horas: ev.horas,
+            latas_cajas: ev.latas_cajas, latas: ev.latas_cajas * 12, barriles: ev.barriles, barril_litros: ev.barril_litros,
+            descripcion: ev.descripcion, resumen: ev.resumen, telefono: ev.telefono, a_cotizar: ev.a_cotizar
+          },
+          value: ev.total_referencial,
+          unique_id: ev.id,
+          time: ev.creado
+        } } })
+      });
+      enKlaviyo = r.status === 202 || r.ok;
+      if (!enKlaviyo) console.error('Klaviyo evento cotización:', r.status, await r.text());
+    } catch (e) { console.error('Klaviyo evento cotización:', e.message); }
+  }
+
+  if (!guardado && !enKlaviyo) return res.status(500).json({ ok: false, error: 'No se pudo registrar la solicitud' });
+  res.json({ ok: true });
+});
+
+app.get('/api/admin/eventos', (req, res) => {
+  if (!claveAdminValida(req)) return res.status(401).json({ error: 'No autorizado' });
+  res.json(leerEventos().slice().reverse());
+});
+
 /* Chequeo rápido de configuración (abrir en el navegador: /api/health) */
 app.get('/api/health', (req, res) => {
   res.json({
@@ -747,6 +835,7 @@ app.get('/politicas.html', (req, res) => enviarHtmlConPixel(res, path.join(__dir
 app.get(['/comprar', '/comprar.html'], (req, res) => enviarHtmlConPixel(res, path.join(__dirname, 'comprar.html')));
 app.get(['/despachos', '/despachos.html'], (req, res) => enviarHtmlConPixel(res, path.join(__dirname, 'despachos.html')));
 app.get(['/nosotros', '/nosotros.html'], (req, res) => enviarHtmlConPixel(res, path.join(__dirname, 'nosotros.html')));
+app.get(['/eventos', '/eventos.html'], (req, res) => enviarHtmlConPixel(res, path.join(__dirname, 'eventos.html')));
 
 /* Archivos estáticos de la página (imágenes, css, js, sitemap, etc.) */
 app.use(express.static(path.join(__dirname)));

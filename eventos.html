@@ -186,6 +186,33 @@
     }
     .sizes input { position: absolute; opacity: 0; pointer-events: none; }
     .sizes input:checked + span { background: var(--teal); color: var(--white); }
+    /* Para michelar (agregado) */
+    .mich { margin-top: 16px; border: 3px solid var(--dark); border-radius: 16px; background: var(--cream); transition: box-shadow .15s, transform .15s, background .15s; }
+    .mich.on { box-shadow: 5px 5px 0 var(--dark); transform: translate(-2px,-2px); background: #fde9e8; }
+    .mich[hidden] { display: none; }
+    .mich-free {
+      display: inline-block; vertical-align: middle; margin-left: 6px; font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+      font-size: 11px; letter-spacing: 1.5px; background: var(--teal); color: var(--white); border-radius: 999px; padding: 3px 9px;
+    }
+    .mich-top { display: flex; align-items: center; gap: 12px; padding: 14px; cursor: pointer; }
+    .mich-top input { width: 22px; height: 22px; accent-color: var(--red); flex: none; }
+    .mich-ico { flex: none; width: 56px; height: 56px; border-radius: 12px; border: 3px solid var(--dark); background: var(--red); display: grid; place-items: center; font-size: 28px; }
+    .mich-body { display: none; padding: 4px 14px 16px; border-top: 2px dashed rgba(17,17,17,.25); }
+    .mich.on .mich-body { display: block; }
+    .mich-body p { font-size: 14px; font-weight: 700; margin: 10px 0 8px; }
+    .ings { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ing input { position: absolute; opacity: 0; pointer-events: none; }
+    .ing span {
+      display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 800; font-size: 15px;
+      padding: 7px 14px; border: 2px solid var(--dark); border-radius: 999px; background: var(--white);
+      transition: background .12s, color .12s;
+    }
+    .ing input:checked + span { background: var(--red); color: var(--yellow); }
+    .ing input:focus-visible + span { outline: 3px solid var(--teal); outline-offset: 2px; }
+    .ing-or { display: inline-flex; align-items: center; gap: 0; border: 2px solid var(--dark); border-radius: 999px; overflow: hidden; background: var(--white); }
+    .ing-or .ing span { border: none; border-radius: 0; }
+    .ing-or .ing + .ing span { border-left: 2px solid var(--dark); }
+    .ing-or.off { opacity: .45; }
     .hint {
       margin-top: 14px; font-size: 15px; font-weight: 600; background: var(--yellow); border: 2px dashed var(--dark);
       border-radius: 12px; padding: 10px 14px; display: none;
@@ -380,6 +407,28 @@
             </div>
           </div>
           <p class="ferr" id="prodErr">Elige latas, schop o ambos.</p>
+
+          <div class="mich" id="pMich" hidden>
+            <label class="mich-top">
+              <input type="checkbox" name="michelar_on" id="michOn">
+              <span class="mich-ico" aria-hidden="true">🌶️</span>
+              <span><span class="prod-name display">PARA MICHELAR <span class="mich-free">INCLUIDO CON LA BARRA</span></span><span class="prod-desc">Te llevamos todo para preparar micheladas en la barra de schop</span></span>
+            </label>
+            <div class="mich-body">
+              <p>¿Qué le ponemos?</p>
+              <div class="ings">
+                <label class="ing"><input type="checkbox" name="mich_ing" value="Salsa picante" checked><span>🌶️ Salsa picante</span></label>
+                <label class="ing"><input type="checkbox" name="mich_ing" value="Salsa inglesa" checked><span>🫙 Salsa inglesa</span></label>
+                <label class="ing"><input type="checkbox" name="mich_ing" value="Sal" checked><span>🧂 Sal</span></label>
+                <label class="ing"><input type="checkbox" name="mich_ing" value="Limón" checked><span>🍋 Limón</span></label>
+                <label class="ing"><input type="checkbox" name="mich_ing" value="Escarchado" id="escOn" checked><span>✨ Escarchado:</span></label>
+                <span class="ing-or" id="escOr" role="radiogroup" aria-label="Escarchado con tajín o merkén">
+                  <label class="ing"><input type="radio" name="mich_esc" value="Tajín" checked><span>Tajín</span></label>
+                  <label class="ing"><input type="radio" name="mich_esc" value="Merkén"><span>Merkén</span></label>
+                </span>
+              </div>
+            </div>
+          </div>
           <p class="hint" id="hint"></p>
         </div>
 
@@ -481,6 +530,18 @@ document.querySelectorAll('.qty').forEach(q => {
 const n = v => Math.max(0, parseInt(v, 10) || 0);
 
 /* Cotización en vivo */
+/* Para michelar: lista de ingredientes elegidos (null si no está activado) */
+function michIngs() {
+  const conBarra = $('barrilOn').checked;
+  $('pMich').hidden = !conBarra;
+  const on = conBarra && $('michOn').checked;
+  $('pMich').classList.toggle('on', on);
+  const esc = $('escOn').checked;
+  $('escOr').classList.toggle('off', !esc);
+  if (!on) return null;
+  const sel = (f.querySelector('input[name=mich_esc]:checked') || {}).value || 'Tajín';
+  return [...f.querySelectorAll('input[name=mich_ing]:checked')].map(i => i.value === 'Escarchado' ? 'Escarchado con ' + sel.toLowerCase() : i.value);
+}
 function render() {
   syncProd();
   const comuna = f.comuna.value, personas = n(f.asistentes.value), horas = n(f.horas.value);
@@ -504,6 +565,8 @@ function render() {
     else { aCotizar = true; L.push([label, null, 'A cotizar']); }
   }
   if (!latas && !barril) L.push(['Latas o schop', null, 'Elige qué llevamos']);
+  const mich = michIngs();
+  if (mich) L.push(['Para michelar', mich.length ? 'Incluido' : null, 'Elige los ingredientes', mich.length ? mich.join(' · ') : '']);
   if (!comuna) L.push(['Despacho', null, 'Elige la comuna']);
   else if (fuera) { aCotizar = true; L.push(['Despacho fuera de la RM', null, 'Se cotiza aparte']); }
   else L.push([`Despacho ${comuna}`, null, 'Se confirma al cotizar']);
@@ -570,6 +633,7 @@ f.addEventListener('submit', async e => {
     latas_cajas: $('latasOn').checked ? Math.max(1, n($('latasN').value)) : 0,
     barriles: $('barrilOn').checked ? Math.max(1, n($('barrilN').value)) : 0,
     barril_litros: $('barrilOn').checked ? Number(litros) : 0,
+    michelar: michIngs() || [],
     descripcion: f.descripcion.value.trim(),
     total_referencial: q.total,
     a_cotizar: q.aCotizar,

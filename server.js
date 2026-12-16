@@ -381,6 +381,7 @@ app.post('/api/eventos', async (req, res) => {
     latas_cajas: evNum(b.latas_cajas, 10000),
     barriles: evNum(b.barriles, 1000),
     barril_litros: evNum(b.barril_litros, 100),
+    michelar: (Array.isArray(b.michelar) ? b.michelar : []).slice(0, 10).map(x => evTxt(x, 60)).filter(Boolean),
     descripcion: evTxt(b.descripcion, 2000),
     total_referencial: evNum(b.total_referencial, 1e9),
     a_cotizar: !!b.a_cotizar,
@@ -415,6 +416,7 @@ app.post('/api/eventos', async (req, res) => {
           properties: {
             fecha: ev.fecha, comuna: ev.comuna, tipo: ev.tipo, asistentes: ev.asistentes, horas: ev.horas,
             latas_cajas: ev.latas_cajas, latas: ev.latas_cajas * 12, schop_barriles: ev.barriles, schop_litros: ev.barril_litros,
+            michelar: ev.michelar.join(', '),
             descripcion: ev.descripcion, resumen: ev.resumen, telefono: ev.telefono, a_cotizar: ev.a_cotizar
           },
           value: ev.total_referencial,

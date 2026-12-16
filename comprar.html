@@ -136,6 +136,8 @@
       transform: rotate(4deg);
     }
     .prod-ribbon.teal { background: var(--teal); color: var(--white); }
+    /* el título largo del FiruPack no debe quedar bajo el sticker "Precio ideal" */
+    @media (min-width: 761px) { .prod.gift .prod-name { padding-right: 150px; } }
 
     .prod-buy { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     .qty { display: flex; align-items: center; border: 3px solid var(--dark); border-radius: 999px; background: var(--white); }
@@ -251,7 +253,7 @@
       <div class="prod-img"><div class="img-flip flip"><img class="img-front" src="pack-regalo.webp" alt="Pack de Regalo Firulais: 4 latas, vaso Firulais y empaque" loading="eager"><img class="img-back" src="pack-regalo-atras.webp" alt="Parte posterior del Pack de Regalo Firulais" loading="lazy" decoding="async"><button type="button" class="flip-nav prev" aria-label="Ver foto anterior">‹</button><button type="button" class="flip-nav next" aria-label="Ver foto siguiente">›</button><span class="flip-dots" aria-hidden="true"><span></span><span></span></span></div></div>
       <div class="prod-body">
         <p class="prod-kicker">Para regalar</p>
-        <h2 class="prod-name display">PACK DE REGALO</h2>
+        <h2 class="prod-name display">FIRUPACK DE REGALO</h2>
         <span class="ltd">★ Edición limitada<span class="ltd-x">&nbsp;· Stock limitado</span></span>
         <p class="prod-desc">4 latas de Cachupín + vaso Firulais + empaque de regalo. El regalo perfecto para el cumple, el amigo secreto o para llegar como rey o reina a la junta.</p>
         <ul class="prod-info"><li>4 latas 473 ml</li><li>Vaso Firulais</li><li>Empaque de regalo</li></ul>

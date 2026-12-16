@@ -167,6 +167,7 @@
     .prod-img img { width: 100%; height: 100%; object-fit: contain; }
     .prod-img.yel { background: var(--yellow); }
     .prod-img.teal { background: var(--teal); font-size: 40px; }
+    .prod-img.photo img { object-fit: cover; }
     .prod-name { display: block; font-family: 'BobbyJones', 'Bebas Neue', sans-serif; font-size: 21px; line-height: 1; }
     .prod-desc { display: block; font-size: 14px; font-weight: 600; opacity: .75; margin-top: 3px; }
     .prod-qty { display: none; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px 14px; border-top: 2px dashed rgba(17,17,17,.25); }
@@ -394,7 +395,7 @@
             <div class="prod" id="pBarril">
               <label class="prod-top">
                 <input type="checkbox" name="barril_on" id="barrilOn">
-                <span class="prod-img teal">🛢️</span>
+                <span class="prod-img photo"><img src="vaso-schop.webp" alt="" width="300" height="300"></span>
                 <span><span class="prod-name display">SCHOP FIRULAIS</span><span class="prod-desc">Cachupín de barril, servido en vaso</span></span>
               </label>
               <div class="prod-qty">

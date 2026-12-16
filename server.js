@@ -824,9 +824,11 @@ src="https://www.facebook.com/tr?id=1544691450768570&ev=PageView&noscript=1"
 function enviarHtmlConPixel(res, file) {
   fs.readFile(file, 'utf8', (err, html) => {
     if (err) return res.status(404).end();
-    const out = html.includes('</head>')
-      ? html.replace('</head>', META_PIXEL + '</head>')
-      : html;
+    // Verificación de edad (+18) lo antes posible en el <head>
+    let out = html.replace(/<head([^>]*)>/i, (m) => m + '\n<script src="/age-gate.js"></script>');
+    out = out.includes('</head>')
+      ? out.replace('</head>', META_PIXEL + '</head>')
+      : out;
     res.type('html').send(out);
   });
 }

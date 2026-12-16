@@ -396,11 +396,11 @@
               <label class="prod-top">
                 <input type="checkbox" name="barril_on" id="barrilOn">
                 <span class="prod-img photo"><img src="vaso-schop.webp" alt="" width="300" height="300"></span>
-                <span><span class="prod-name display">SCHOP FIRULAIS</span><span class="prod-desc">Cachupín de barril, servido en vaso</span></span>
+                <span><span class="prod-name display">SCHOP FIRULAIS</span><span class="prod-desc">Cachupín servido en vaso, directo de la llave</span></span>
               </label>
               <div class="prod-qty">
-                <span class="qty"><button type="button" data-d="-1" aria-label="Quitar un barril de schop">−</button><input id="barrilN" name="barriles" type="number" min="1" value="1" aria-label="Cantidad de barriles de schop"><button type="button" data-d="1" aria-label="Agregar un barril de schop">+</button></span>
-                <span class="sizes" role="radiogroup" aria-label="Tamaño del barril de schop">
+                <span class="qty"><button type="button" data-d="-1" aria-label="Quitar uno">−</button><input id="barrilN" name="barriles" type="number" min="1" value="1" aria-label="Cantidad de schop"><button type="button" data-d="1" aria-label="Agregar uno">+</button></span>
+                <span class="sizes" role="radiogroup" aria-label="Tamaño del schop">
                   <label><input type="radio" name="barril_litros" value="20" checked><span>20 L</span></label>
                   <label><input type="radio" name="barril_litros" value="30"><span>30 L</span></label>
                 </span>
@@ -561,7 +561,7 @@ function render() {
   }
   if (barril) {
     const p = BARRIL_PRECIOS[litros];
-    const label = `Schop: ${barriles} ${barriles === 1 ? 'barril' : 'barriles'} × ${litros} L`;
+    const label = `Schop: ${barriles} × ${litros} L`;
     if (p) { total += p * barriles; L.push([label, clp(p * barriles)]); }
     else { aCotizar = true; L.push([label, null, 'A cotizar']); }
   }

@@ -513,6 +513,7 @@
       <figure class="gal-item"><img src="evento-1.webp" width="733" height="1100" alt="Barra Firulais con latas, limones y vasos, con el logo de Firulais Craft Mix" loading="lazy" decoding="async"></figure>
       <figure class="gal-item"><img src="evento-2.webp" width="1233" height="689" alt="Michelada Firulais con escarchado en vaso Perrísima sobre la barra" loading="lazy" decoding="async"></figure>
       <figure class="gal-item"><img src="evento-3.webp" width="1400" height="723" alt="Invitado de matrimonio tomando un schop Firulais escarchado con sal" loading="lazy" decoding="async"></figure>
+      <figure class="gal-item"><img src="evento-5.webp" width="767" height="1023" alt="Invitado sosteniendo un vaso Perrísima de Firulais en la barra" loading="lazy" decoding="async"></figure>
       <figure class="gal-item"><img src="evento-4.webp" width="1400" height="932" alt="Latas de Firulais Cachupín con limones y vasos Firulais en la barra" loading="lazy" decoding="async"></figure>
     </div>
     <button class="gal-btn next" type="button" aria-label="Foto siguiente">›</button>
@@ -731,6 +732,8 @@ f.addEventListener('submit', async e => {
   dots.innerHTML = items.map(() => '<button type="button"></button>').join('');
   const db = [...dots.children];
   const cur = () => {
+    if (track.scrollLeft <= 4) return 0;                                                   // al inicio: primera foto
+    if (track.scrollLeft >= track.scrollWidth - track.clientWidth - 4) return items.length - 1; // al final: última
     const c = track.scrollLeft + track.clientWidth / 2;
     let best = 0, d = Infinity;
     items.forEach((it, i) => { const m = Math.abs(it.offsetLeft + it.offsetWidth / 2 - c); if (m < d) { d = m; best = i; } });

@@ -136,8 +136,27 @@
     /* ══════════════════════════════
        NAVBAR
     ══════════════════════════════ */
+    /* ── FRANJA DE DESPACHOS (sobre el menú) ── */
+    :root { --strip-h: 34px; }
+    .ship-strip {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1001;
+      height: var(--strip-h); display: flex; align-items: center; justify-content: center; gap: 10px;
+      background: var(--dark); color: var(--yellow); text-decoration: none;
+      font-family: 'BobbyJones', 'Bebas Neue', sans-serif; font-size: 14px; letter-spacing: 2px;
+      text-transform: uppercase; white-space: nowrap; overflow: hidden;
+    }
+    .ship-strip:hover { color: var(--cream); }
+    .ship-strip .ship-more {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 1px;
+      color: var(--cream); opacity: .7; text-decoration: underline; text-underline-offset: 3px;
+    }
+    @media (max-width: 520px) {
+      .ship-strip { font-size: 12px; letter-spacing: 1px; gap: 6px; }
+      .ship-strip .ship-more { display: none; }
+    }
+
     nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      position: fixed; top: var(--strip-h); left: 0; right: 0; z-index: 1000;
       background: var(--red);
       display: flex; align-items: center; justify-content: space-between;
       padding: 0 40px; height: 90px;
@@ -181,7 +200,7 @@
     #hero {
       background: var(--yellow);
       display: flex; flex-direction: column; align-items: center;
-      padding-top: 94px;
+      padding-top: calc(94px + var(--strip-h));
       position: relative; overflow: hidden;
     }
     #hero::before {
@@ -1375,6 +1394,9 @@
 
 <div id="progress"></div>
 
+<!-- ══════════ FRANJA DESPACHOS ══════════ -->
+<a class="ship-strip" href="/despachos">🚚 Despachos dentro de la Región Metropolitana <span class="ship-more">Ver detalles</span></a>
+
 <!-- ══════════ NAVBAR ══════════ -->
 <nav id="nav">
   <a href="#" class="nav-logo">
@@ -2190,7 +2212,7 @@
   function entrarJuego(){
     const tag = document.querySelector('.hero-tag');
     const nav = document.getElementById('nav');
-    const navH = nav ? nav.offsetHeight : 64;
+    const navH = nav ? nav.getBoundingClientRect().bottom : 64; // incluye la franja de despachos
     if (tag){
       const y = tag.getBoundingClientRect().top + window.pageYOffset - navH - 10;
       window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });

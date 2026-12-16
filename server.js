@@ -414,7 +414,7 @@ app.post('/api/eventos', async (req, res) => {
           ) } },
           properties: {
             fecha: ev.fecha, comuna: ev.comuna, tipo: ev.tipo, asistentes: ev.asistentes, horas: ev.horas,
-            latas_cajas: ev.latas_cajas, latas: ev.latas_cajas * 12, barriles: ev.barriles, barril_litros: ev.barril_litros,
+            latas_cajas: ev.latas_cajas, latas: ev.latas_cajas * 12, schop_barriles: ev.barriles, schop_litros: ev.barril_litros,
             descripcion: ev.descripcion, resumen: ev.resumen, telefono: ev.telefono, a_cotizar: ev.a_cotizar
           },
           value: ev.total_referencial,

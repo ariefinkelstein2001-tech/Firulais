@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Eventos | Firulais Craft Mix · Cotiza latas y barriles para tu evento</title>
-  <meta name="description" content="Cotiza Firulais para tu evento: latas de Cachupín y barriles para matrimonios, cumpleaños, eventos corporativos y festivales. 🐾">
+  <title>Eventos | Firulais Craft Mix · Cotiza latas y schop para tu evento</title>
+  <meta name="description" content="Cotiza Firulais para tu evento: latas de Cachupín y schop para matrimonios, cumpleaños, eventos corporativos y festivales. 🐾">
   <link rel="canonical" href="https://perrisima.cl/eventos">
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/png" href="/logo.png">
@@ -12,7 +12,7 @@
   <meta property="og:site_name" content="Firulais">
   <meta property="og:url" content="https://perrisima.cl/eventos">
   <meta property="og:title" content="Arma tu evento Firulais">
-  <meta property="og:description" content="Latas y barriles de Firulais para tu evento. Cotiza en línea.">
+  <meta property="og:description" content="Latas y schop de Firulais para tu evento. Cotiza en línea.">
   <meta property="og:image" content="https://perrisima.cl/hero.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -151,7 +151,7 @@
     .chip input:checked + span { background: var(--red); color: var(--yellow); box-shadow: 3px 3px 0 var(--dark); }
     .chip input:focus-visible + span { outline: 3px solid var(--teal); outline-offset: 2px; }
 
-    /* Productos: latas y barriles */
+    /* Productos: latas y schop */
     .prods { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .prod {
       position: relative; border: 3px solid var(--dark); border-radius: 16px; overflow: hidden;
@@ -267,7 +267,7 @@
         <h2 class="display">TU COTIZACIÓN</h2>
         <dl class="q-lines" id="qLines"></dl>
         <div class="q-total"><span class="display">TOTAL</span><strong id="qTotal">$0</strong></div>
-        <p class="q-legal">Valor referencial con IVA incluido. Las latas usan el precio del pack de 12 de la tienda. Los barriles y el despacho fuera de la RM se cotizan según el evento. Sujeto a confirmación de stock y disponibilidad.</p>
+        <p class="q-legal">Valor referencial con IVA incluido. Las latas usan el precio del pack de 12 de la tienda. El schop y el despacho fuera de la RM se cotizan según el evento. Sujeto a confirmación de stock y disponibilidad.</p>
       </div>
     </aside>
 
@@ -275,7 +275,7 @@
     <section class="ev-form">
       <p class="ev-kicker">Eventos Firulais</p>
       <h1 class="ev-title display">¡ARMA TU<br>EVENTO FIRULAIS!</h1>
-      <p class="ev-lead">Matrimonios, cumpleaños, after office o festivales: dinos cuántos son y te llevamos <strong>latas y barriles de Cachupín</strong> bien heladitos. 🍋🧂</p>
+      <p class="ev-lead">Matrimonios, cumpleaños, after office o festivales: dinos cuántos son y te llevamos <strong>latas y schop de Cachupín</strong> bien heladitos. 🍋🧂</p>
 
       <form id="evForm" novalidate>
         <!-- 1 · Contacto -->
@@ -368,18 +368,18 @@
               <label class="prod-top">
                 <input type="checkbox" name="barril_on" id="barrilOn">
                 <span class="prod-img teal">🛢️</span>
-                <span><span class="prod-name display">BARRILES FIRULAIS</span><span class="prod-desc">Cachupín de barril, para servir en vaso</span></span>
+                <span><span class="prod-name display">SCHOP FIRULAIS</span><span class="prod-desc">Cachupín de barril, servido en vaso</span></span>
               </label>
               <div class="prod-qty">
-                <span class="qty"><button type="button" data-d="-1" aria-label="Quitar un barril">−</button><input id="barrilN" name="barriles" type="number" min="1" value="1" aria-label="Cantidad de barriles"><button type="button" data-d="1" aria-label="Agregar un barril">+</button></span>
-                <span class="sizes" role="radiogroup" aria-label="Tamaño del barril">
+                <span class="qty"><button type="button" data-d="-1" aria-label="Quitar un barril de schop">−</button><input id="barrilN" name="barriles" type="number" min="1" value="1" aria-label="Cantidad de barriles de schop"><button type="button" data-d="1" aria-label="Agregar un barril de schop">+</button></span>
+                <span class="sizes" role="radiogroup" aria-label="Tamaño del barril de schop">
                   <label><input type="radio" name="barril_litros" value="20" checked><span>20 L</span></label>
                   <label><input type="radio" name="barril_litros" value="30"><span>30 L</span></label>
                 </span>
               </div>
             </div>
           </div>
-          <p class="ferr" id="prodErr">Elige latas, barriles o ambos.</p>
+          <p class="ferr" id="prodErr">Elige latas, schop o ambos.</p>
           <p class="hint" id="hint"></p>
         </div>
 
@@ -420,7 +420,7 @@
    COTIZADOR DE EVENTOS FIRULAIS
    - Latas: se cotizan por caja de 12 al precio del "12 pack" de Shopify
      (/api/cachupin). Si no carga, usa LATAS_CAJA_FALLBACK.
-   - Barriles: BARRIL_PRECIOS por litros. Con null se muestra "A cotizar".
+   - Schop: BARRIL_PRECIOS por litros del barril. Con null se muestra "A cotizar".
      Para mostrar precio, pon el valor en pesos (ej: { 20: 89990, 30: 119990 }).
    - Fuera de la RM el despacho se cotiza aparte.
    - El envío va a /api/eventos (server.js).
@@ -499,11 +499,11 @@ function render() {
   }
   if (barril) {
     const p = BARRIL_PRECIOS[litros];
-    const label = `Barriles: ${barriles} × ${litros} L`;
+    const label = `Schop: ${barriles} ${barriles === 1 ? 'barril' : 'barriles'} × ${litros} L`;
     if (p) { total += p * barriles; L.push([label, clp(p * barriles)]); }
     else { aCotizar = true; L.push([label, null, 'A cotizar']); }
   }
-  if (!latas && !barril) L.push(['Latas o barriles', null, 'Elige qué llevamos']);
+  if (!latas && !barril) L.push(['Latas o schop', null, 'Elige qué llevamos']);
   if (!comuna) L.push(['Despacho', null, 'Elige la comuna']);
   else if (fuera) { aCotizar = true; L.push(['Despacho fuera de la RM', null, 'Se cotiza aparte']); }
   else L.push([`Despacho ${comuna}`, null, 'Se confirma al cotizar']);

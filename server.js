@@ -820,11 +820,17 @@ src="https://www.facebook.com/tr?id=1544691450768570&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
 `;
+// Versión del script de edad: cambia cuando cambia el archivo, así el
+// navegador no usa una copia antigua guardada.
+const AGE_GATE_V = (() => {
+  try { return crypto.createHash('md5').update(fs.readFileSync(path.join(__dirname, 'age-gate.js'))).digest('hex').slice(0, 8); }
+  catch (_) { return String(Date.now()); }
+})();
 function enviarHtmlConPixel(res, file) {
   fs.readFile(file, 'utf8', (err, html) => {
     if (err) return res.status(404).end();
     // Verificación de edad (+18) lo antes posible en el <head>
-    let out = html.replace(/<head([^>]*)>/i, (m) => m + '\n<script src="/age-gate.js"></script>');
+    let out = html.replace(/<head([^>]*)>/i, (m) => m + '\n<script src="/age-gate.js?v=' + AGE_GATE_V + '"></script>');
     out = out.includes('</head>')
       ? out.replace('</head>', META_PIXEL + '</head>')
       : out;

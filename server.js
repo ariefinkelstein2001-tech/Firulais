@@ -828,6 +828,9 @@ function enviarHtmlConPixel(res, file) {
     out = out.includes('</head>')
       ? out.replace('</head>', META_PIXEL + '</head>')
       : out;
+    // Que el navegador siempre pida la versión nueva de la página (Cloudflare
+    // si no ponía 4 horas de caché y se veían textos antiguos)
+    res.set('Cache-Control', 'no-cache');
     res.type('html').send(out);
   });
 }

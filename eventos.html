@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Eventos | Firulais Craft Mix · Cotiza latas y schop para tu evento</title>
-  <meta name="description" content="Cotiza Firulais para tu evento: latas de Cachupín y schop para matrimonios, cumpleaños, eventos corporativos y festivales. 🐾">
+  <title>Eventos | Firulais Craft Mix · Cotiza latas para tu evento</title>
+  <meta name="description" content="Cotiza Firulais para tu evento: latas de Cachupín, chelada o michelada, para matrimonios, cumpleaños, eventos corporativos y festivales. 🐾">
   <link rel="canonical" href="https://perrisima.cl/eventos">
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/png" href="/logo.png">
@@ -12,7 +12,7 @@
   <meta property="og:site_name" content="Firulais">
   <meta property="og:url" content="https://perrisima.cl/eventos">
   <meta property="og:title" content="Arma tu evento Firulais">
-  <meta property="og:description" content="Latas y schop de Firulais para tu evento. Cotiza en línea.">
+  <meta property="og:description" content="Latas de Firulais para tu evento, en chelada o michelada. Cotiza en línea.">
   <meta property="og:image" content="https://perrisima.cl/hero.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -173,7 +173,7 @@
     .chip input:checked + span { background: var(--red); color: var(--yellow); box-shadow: 3px 3px 0 var(--dark); }
     .chip input:focus-visible + span { outline: 3px solid var(--teal); outline-offset: 2px; }
 
-    /* Productos: latas y schop */
+    /* Productos: latas */
     .prods { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .prod {
       position: relative; border: 3px solid var(--dark); border-radius: 16px; overflow: hidden;
@@ -222,6 +222,21 @@
     .mich-ico { flex: none; width: 56px; height: 56px; border-radius: 12px; border: 3px solid var(--dark); background: var(--red); display: grid; place-items: center; font-size: 28px; }
     .mich-body { display: none; padding: 4px 14px 16px; border-top: 2px dashed rgba(17,17,17,.25); }
     .mich.on .mich-body { display: block; }
+    .prods.one { grid-template-columns: 1fr; }
+    .mich-top { cursor: default; }
+    .prep { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .prep-opt input { position: absolute; opacity: 0; pointer-events: none; }
+    .prep-opt span {
+      display: block; cursor: pointer; text-align: center; padding: 12px 10px; border: 3px solid var(--dark); border-radius: 14px;
+      background: var(--white); transition: transform .12s, box-shadow .12s, background .12s;
+    }
+    .prep-opt b { display: block; font-family: 'BobbyJones', 'Bebas Neue', sans-serif; font-weight: normal; font-size: 22px; letter-spacing: 1px; }
+    .prep-opt small { display: block; font-size: 13px; font-weight: 700; opacity: .75; margin-top: 2px; }
+    .prep-opt span:hover { transform: translate(-2px,-2px); box-shadow: 3px 3px 0 var(--dark); }
+    .prep-opt input:checked + span { background: var(--red); color: var(--yellow); box-shadow: 4px 4px 0 var(--dark); transform: translate(-2px,-2px); }
+    .prep-opt input:checked + span small { opacity: .95; }
+    .prep-opt input:focus-visible + span { outline: 3px solid var(--teal); outline-offset: 2px; }
+    .ing.dis { display: none; }
     .mich-body p { font-size: 14px; font-weight: 700; margin: 10px 0 8px; }
     .ings { display: flex; flex-wrap: wrap; gap: 8px; }
     .ing input { position: absolute; opacity: 0; pointer-events: none; }
@@ -362,7 +377,7 @@
         <h2 class="display">TU COTIZACIÓN</h2>
         <dl class="q-lines" id="qLines"></dl>
         <div class="q-total"><span class="display">TOTAL</span><strong id="qTotal">$0</strong></div>
-        <p class="q-legal">Valor referencial con IVA incluido. Las latas usan el precio del pack de 12 de la tienda. El schop y el despacho fuera de la RM se cotizan según el evento. Sujeto a confirmación de stock y disponibilidad.</p>
+        <p class="q-legal">Valor referencial con IVA incluido. Las latas usan el precio del pack de 12 de la tienda. El despacho fuera de la RM se cotiza según el evento. Sujeto a confirmación de stock y disponibilidad.</p>
       </div>
     </aside>
 
@@ -370,7 +385,7 @@
     <section class="ev-form">
       <p class="ev-kicker">Eventos Firulais</p>
       <h1 class="ev-title display">¡ARMA TU<br>EVENTO FIRULAIS!</h1>
-      <p class="ev-lead">Matrimonios, cumpleaños, after office o festivales: dinos cuántos son y te llevamos <strong>latas y/o schop michelada</strong> bien heladitos. 🍋🧂</p>
+      <p class="ev-lead">Matrimonios, cumpleaños, after office o festivales: dinos cuántos son y te llevamos <strong>latas Firulais en chelada o michelada</strong> bien heladitas. 🍋🧂</p>
 
       <form id="evForm" novalidate>
         <!-- 1 · Contacto -->
@@ -445,44 +460,33 @@
 
         <!-- 5 · Qué quieres -->
         <div class="step">
-          <div class="step-h"><span class="step-n">5</span><h3 class="display">¿QUÉ TE LLEVAMOS?</h3><small>Elige una o ambas</small></div>
+          <div class="step-h"><span class="step-n">5</span><h3 class="display">¿QUÉ TE LLEVAMOS?</h3></div>
           <p class="step-sub">Firulais Cachupín: chelada con limón de pica natural y sal de mar.</p>
-          <div class="prods">
-            <div class="prod" id="pLatas">
-              <label class="prod-top">
-                <input type="checkbox" name="latas_on" id="latasOn">
+          <div class="prods one">
+            <div class="prod on" id="pLatas">
+              <div class="prod-top" style="cursor:default">
+                <input type="checkbox" name="latas_on" id="latasOn" checked hidden>
                 <span class="prod-img yel"><img src="lata-cachupin.webp" alt=""></span>
                 <span><span class="prod-name display">LATAS FIRULAIS</span><span class="prod-desc">Cajas de 12 latas · 473 ml c/u</span></span>
-              </label>
+              </div>
               <div class="prod-qty">
                 <span class="qty"><button type="button" data-d="-1" aria-label="Quitar una caja">−</button><input id="latasN" name="latas_cajas" type="number" min="1" value="1" aria-label="Cajas de 12 latas"><button type="button" data-d="1" aria-label="Agregar una caja">+</button></span>
                 <small id="latasInfo">12 latas</small>
               </div>
             </div>
-            <div class="prod" id="pBarril">
-              <label class="prod-top">
-                <input type="checkbox" name="barril_on" id="barrilOn">
-                <span class="prod-img photo"><img src="vaso-schop.webp" alt="" width="300" height="300"></span>
-                <span><span class="prod-name display">SCHOP FIRULAIS</span><span class="prod-desc">Cachupín servido en vaso, directo de la llave</span></span>
-              </label>
-              <div class="prod-qty">
-                <span class="qty"><button type="button" data-d="-1" aria-label="Quitar uno">−</button><input id="barrilN" name="barriles" type="number" min="1" value="1" aria-label="Cantidad de schop"><button type="button" data-d="1" aria-label="Agregar uno">+</button></span>
-                <span class="sizes" role="radiogroup" aria-label="Tamaño del schop">
-                  <label><input type="radio" name="barril_litros" value="20" checked><span>20 L</span></label>
-                  <label><input type="radio" name="barril_litros" value="30"><span>30 L</span></label>
-                </span>
-              </div>
-            </div>
           </div>
-          <p class="ferr" id="prodErr">Elige latas, schop o ambos.</p>
+          <p class="ferr" id="prodErr">Indica cuántas cajas de latas.</p>
 
-          <div class="mich" id="pMich" hidden>
-            <label class="mich-top">
-              <input type="checkbox" name="michelar_on" id="michOn">
+          <div class="mich on" id="pMich">
+            <div class="mich-top">
               <span class="mich-ico" aria-hidden="true">🌶️</span>
-              <span><span class="prod-name display">PARA MICHELAR <span class="mich-free">INCLUIDO CON LA BARRA</span></span><span class="prod-desc">Te llevamos todo para preparar micheladas en la barra de schop</span></span>
-            </label>
+              <span><span class="prod-name display">¿CHELADA O MICHELADA? <span class="mich-free">INCLUIDO</span></span><span class="prod-desc">Te llevamos todo para prepararlas en tu evento</span></span>
+            </div>
             <div class="mich-body">
+              <div class="prep" role="radiogroup" aria-label="Chelada o michelada">
+                <label class="prep-opt"><input type="radio" name="preparacion" value="Chelada"><span><b class="display">🍋 CHELADA</b><small>Limón, sal y escarchado</small></span></label>
+                <label class="prep-opt"><input type="radio" name="preparacion" value="Michelada" checked><span><b class="display">🌶️ MICHELADA</b><small>Con salsas, limón y escarchado</small></span></label>
+              </div>
               <p>¿Qué le ponemos?</p>
               <div class="ings">
                 <label class="ing"><input type="checkbox" name="mich_ing" value="Salsa picante" checked><span>🌶️ Salsa picante</span></label>
@@ -505,7 +509,7 @@
           <div class="step-h"><span class="step-n">6</span><h3 class="display">DETALLES</h3></div>
           <div class="field">
             <label class="lbl" for="descripcion">Cuéntanos del evento</label>
-            <textarea class="inp" id="descripcion" name="descripcion" placeholder="Lugar, horario, si necesitas schopera o vasos, si hay que subir escaleras, etc."></textarea>
+            <textarea class="inp" id="descripcion" name="descripcion" placeholder="Lugar, horario, si necesitas vasos o hielo, si hay que subir escaleras, etc."></textarea>
           </div>
         </div>
 
@@ -535,7 +539,7 @@
     <div class="gal-track" id="galTrack" tabindex="0" aria-label="Fotos de eventos Firulais">
       <figure class="gal-item"><img src="evento-1.webp" width="733" height="1100" alt="Barra Firulais con latas, limones y vasos, con el logo de Firulais Craft Mix" loading="lazy" decoding="async"></figure>
       <figure class="gal-item"><img src="evento-2.webp" width="1233" height="689" alt="Michelada Firulais con escarchado en vaso Perrísima sobre la barra" loading="lazy" decoding="async"></figure>
-      <figure class="gal-item"><img src="evento-3.webp" width="1400" height="723" alt="Invitado de matrimonio tomando un schop Firulais escarchado con sal" loading="lazy" decoding="async"></figure>
+      <figure class="gal-item"><img src="evento-3.webp" width="1400" height="723" alt="Invitado de matrimonio tomando una chelada Firulais escarchada con sal" loading="lazy" decoding="async"></figure>
       <figure class="gal-item"><img src="evento-5.webp" width="767" height="1023" alt="Invitado sosteniendo un vaso Perrísima de Firulais en la barra" loading="lazy" decoding="async"></figure>
       <figure class="gal-item"><img src="evento-4.webp" width="1400" height="932" alt="Latas de Firulais Cachupín con limones y vasos Firulais en la barra" loading="lazy" decoding="async"></figure>
     </div>
@@ -558,13 +562,11 @@
    COTIZADOR DE EVENTOS FIRULAIS
    - Latas: se cotizan por caja de 12 al precio del "12 pack" de Shopify
      (/api/cachupin). Si no carga, usa LATAS_CAJA_FALLBACK.
-   - Schop: BARRIL_PRECIOS por litros del barril. Con null se muestra "A cotizar".
-     Para mostrar precio, pon el valor en pesos (ej: { 20: 89990, 30: 119990 }).
+   - Chelada o michelada: se elige la preparación y sus ingredientes (incluidos).
    - Fuera de la RM el despacho se cotiza aparte.
    - El envío va a /api/eventos (server.js).
    ════════════════════════════════════════════════════════════ */
 const LATAS_CAJA_FALLBACK = 26900;
-const BARRIL_PRECIOS = { 20: null, 30: null };
 const LATAS_POR_PERSONA_HORA = 0.6; // para la sugerencia de cantidad
 const OTRA_REGION = 'Otra región (fuera de la RM)';
 const COMUNAS_RM = {
@@ -605,9 +607,7 @@ fetch('/api/cachupin').then(r => r.ok ? r.json() : null).then(d => {
 
 /* Productos */
 function syncProd() {
-  $('pLatas').classList.toggle('on', $('latasOn').checked);
-  $('pBarril').classList.toggle('on', $('barrilOn').checked);
-  if ($('latasOn').checked || $('barrilOn').checked) $('prodErr').classList.remove('on');
+  $('prodErr').classList.remove('on');
 }
 document.querySelectorAll('.qty').forEach(q => {
   const inp = q.querySelector('input');
@@ -619,15 +619,20 @@ document.querySelectorAll('.qty').forEach(q => {
 const n = v => Math.max(0, parseInt(v, 10) || 0);
 
 /* Cotización en vivo */
-/* Para michelar: lista de ingredientes elegidos (null si no está activado) */
+/* Chelada o michelada: las salsas solo van en la michelada */
+const SALSAS = ['Salsa picante', 'Salsa inglesa'];
+function prep() { return (f.querySelector('input[name=preparacion]:checked') || {}).value || 'Michelada'; }
+f.querySelectorAll('input[name=preparacion]').forEach(r => r.addEventListener('change', () => {
+  const mich = prep() === 'Michelada';
+  f.querySelectorAll('input[name=mich_ing]').forEach(i => { if (SALSAS.includes(i.value)) i.checked = mich; });
+}));
 function michIngs() {
-  const conBarra = $('barrilOn').checked;
-  $('pMich').hidden = !conBarra;
-  const on = conBarra && $('michOn').checked;
-  $('pMich').classList.toggle('on', on);
+  const mich = prep() === 'Michelada';
+  f.querySelectorAll('input[name=mich_ing]').forEach(i => {
+    if (SALSAS.includes(i.value)) { i.closest('.ing').classList.toggle('dis', !mich); if (!mich) i.checked = false; }
+  });
   const esc = $('escOn').checked;
   $('escOr').classList.toggle('off', !esc);
-  if (!on) return null;
   const sel = (f.querySelector('input[name=mich_esc]:checked') || {}).value || 'Tajín';
   return [...f.querySelectorAll('input[name=mich_ing]:checked')].map(i => i.value === 'Escarchado' ? 'Escarchado con ' + sel.toLowerCase() : i.value);
 }
@@ -635,8 +640,6 @@ function render() {
   syncProd();
   const comuna = f.comuna.value, personas = n(f.asistentes.value), horas = n(f.horas.value);
   const latas = $('latasOn').checked, cajas = Math.max(1, n($('latasN').value));
-  const barril = $('barrilOn').checked, barriles = Math.max(1, n($('barrilN').value));
-  const litros = (f.querySelector('input[name=barril_litros]:checked') || {}).value || '20';
   const fuera = comuna === OTRA_REGION;
   $('latasInfo').textContent = (cajas * 12) + ' latas';
 
@@ -647,15 +650,8 @@ function render() {
     const v = cajas * precioCaja; total += v;
     L.push([`Latas: ${cajas} ${cajas === 1 ? 'caja' : 'cajas'} × ${clp(precioCaja)}`, clp(v), '', `${cajas * 12} latas · ${clp(precioCaja / 12)} por lata`]);
   }
-  if (barril) {
-    const p = BARRIL_PRECIOS[litros];
-    const label = `Schop: ${barriles} × ${litros} L`;
-    if (p) { total += p * barriles; L.push([label, clp(p * barriles)]); }
-    else { aCotizar = true; L.push([label, null, 'A cotizar']); }
-  }
-  if (!latas && !barril) L.push(['Latas o schop', null, 'Elige qué llevamos']);
   const mich = michIngs();
-  if (mich) L.push(['Para michelar', mich.length ? 'Incluido' : null, 'Elige los ingredientes', mich.length ? mich.join(' · ') : '']);
+  L.push([prep(), mich.length ? 'Incluido' : null, 'Elige los ingredientes', mich.length ? mich.join(' · ') : '']);
   if (!comuna) L.push(['Despacho', null, 'Elige la comuna']);
   else if (fuera) { aCotizar = true; L.push(['Despacho fuera de la RM', null, 'Se cotiza aparte']); }
   else L.push([`Despacho ${comuna}`, null, 'Se confirma al cotizar']);
@@ -696,7 +692,7 @@ function validar() {
   mark(f.comuna, !f.comuna.value);
   mark(f.asistentes, n(f.asistentes.value) < 1);
   mark(f.horas, n(f.horas.value) < 1);
-  const sinProd = !$('latasOn').checked && !$('barrilOn').checked;
+  const sinProd = n($('latasN').value) < 1;
   $('prodErr').classList.toggle('on', sinProd);
   if (sinProd && !first) first = $('pLatas');
   if (first) { first.scrollIntoView({ behavior: 'smooth', block: 'center' }); if (first.focus) first.focus({ preventScroll: true }); }
@@ -709,7 +705,6 @@ f.addEventListener('submit', async e => {
   $('sendErr').classList.remove('on');
   if (!validar()) return;
   const q = render();
-  const litros = (f.querySelector('input[name=barril_litros]:checked') || {}).value || '20';
   const data = {
     nombre: f.nombre.value.trim(),
     telefono: f.telefono.value.replace(/\D/g, '') ? '+569' + f.telefono.value.replace(/\D/g, '') : '',
@@ -719,10 +714,9 @@ f.addEventListener('submit', async e => {
     tipo: (f.querySelector('input[name=tipo]:checked') || {}).value || '',
     asistentes: n(f.asistentes.value),
     horas: n(f.horas.value),
-    latas_cajas: $('latasOn').checked ? Math.max(1, n($('latasN').value)) : 0,
-    barriles: $('barrilOn').checked ? Math.max(1, n($('barrilN').value)) : 0,
-    barril_litros: $('barrilOn').checked ? Number(litros) : 0,
-    michelar: michIngs() || [],
+    latas_cajas: Math.max(1, n($('latasN').value)),
+    preparacion: prep(),
+    michelar: michIngs(),
     descripcion: f.descripcion.value.trim(),
     total_referencial: q.total,
     a_cotizar: q.aCotizar,

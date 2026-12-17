@@ -379,8 +379,7 @@ app.post('/api/eventos', async (req, res) => {
     asistentes: evNum(b.asistentes, 100000),
     horas: evNum(b.horas, 48),
     latas_cajas: evNum(b.latas_cajas, 10000),
-    barriles: evNum(b.barriles, 1000),
-    barril_litros: evNum(b.barril_litros, 100),
+    preparacion: ['Chelada', 'Michelada'].includes(b.preparacion) ? b.preparacion : '',
     michelar: (Array.isArray(b.michelar) ? b.michelar : []).slice(0, 10).map(x => evTxt(x, 60)).filter(Boolean),
     descripcion: evTxt(b.descripcion, 2000),
     total_referencial: evNum(b.total_referencial, 1e9),
@@ -388,7 +387,7 @@ app.post('/api/eventos', async (req, res) => {
     resumen: evTxt(b.resumen, 1500)
   };
   if (ev.nombre.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(ev.email) || !ev.comuna ||
-      !ev.asistentes || !ev.horas || (!ev.latas_cajas && !ev.barriles)) {
+      !ev.asistentes || !ev.horas || !ev.latas_cajas) {
     return res.status(400).json({ ok: false, error: 'Faltan datos del formulario' });
   }
 
@@ -415,7 +414,7 @@ app.post('/api/eventos', async (req, res) => {
           ) } },
           properties: {
             fecha: ev.fecha, comuna: ev.comuna, tipo: ev.tipo, asistentes: ev.asistentes, horas: ev.horas,
-            latas_cajas: ev.latas_cajas, latas: ev.latas_cajas * 12, schop_cantidad: ev.barriles, schop_litros: ev.barril_litros,
+            latas_cajas: ev.latas_cajas, latas: ev.latas_cajas * 12, preparacion: ev.preparacion,
             michelar: ev.michelar.join(', '),
             descripcion: ev.descripcion, resumen: ev.resumen, telefono: ev.telefono, a_cotizar: ev.a_cotizar
           },

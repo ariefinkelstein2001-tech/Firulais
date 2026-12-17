@@ -74,7 +74,7 @@
         '<div class="ag-ask">' +
           '<span class="ag-tag">Firulais · Craft Mix</span>' +
           '<h2 id="agTitle">¿ERES MAYOR<br>DE <span>18</span> AÑOS?</h2>' +
-          '<p class="ag-sub">Firulais es cerveza 🍋🧂. Para entrar a la jauría tienes que ser mayor de edad.</p>' +
+          '<p class="ag-sub">Firulais es cerveza 🍋🧂. ¿Quieres entrar a la manada? Tienes que ser mayor de edad.</p>' +
           '<div class="ag-btns">' +
             '<button type="button" class="ag-yes">SÍ, SOY MAYOR</button>' +
             '<button type="button" class="ag-no">NO, SOY MENOR</button>' +
